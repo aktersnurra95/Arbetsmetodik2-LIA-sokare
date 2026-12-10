@@ -1,4 +1,4 @@
-const insternshipsData = await fetchData('internships.json');
+const internshipsData = await fetchData('./data/internships.json');
 const documentBody = document.body;
 
 async function fetchData(location) {
@@ -14,12 +14,11 @@ async function fetchData(location) {
   }
 }
 
-console.log('Imported data:', insternshipsData);
+console.log('Imported data:', internshipsData);
 
 //temporarily display all object in DOM
-insternshipsData.forEach(item => {
+internshipsData.forEach(item => {
   const p = document.createElement('p');
   p.textContent = Object.entries(item).map(([key, value]) => `${key}: ${value}`).join('\r\n');
   documentBody.append(p);
 });
-
