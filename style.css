@@ -1,0 +1,12 @@
+.title {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  margin: 10px;
+}
+
+/*to do line-break for temporary display of objects*/
+p {
+  white-space: pre-line;
+  border: 1px solid black;
+  border-radius: 5px;
+  padding: 5px;
+}
