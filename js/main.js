@@ -1,13 +1,13 @@
 import { fetchData } from "./fetchData.js";
-import { appendArticleToElement } from "./htmlFunctions.js";
+import { printAds } from "./htmlFunctions.js";
 
 const internshipsData = await fetchData('./data/internships.json');
 const documentBody = document.body;
 
-console.log('Imported data:', internshipsData);
+//assign filtered data to the following array.
+//it gets rendered by the printAds function
+let filteredAds = internshipsData;
 
-//temporarily display all object in DOM
-internshipsData.forEach(item => {
-  const content = Object.entries(item).map(([key, value]) => `${key}: ${value}`).join('\r\n');
-  appendArticleToElement(content, documentBody);
-});
+console.log('Imported data:', internshipsData);
+printAds(filteredAds);
+
