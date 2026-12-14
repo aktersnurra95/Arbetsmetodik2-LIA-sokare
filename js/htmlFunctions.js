@@ -1,4 +1,4 @@
-export function printAds(adsArray) {
+export function printAds(adsArray, adsElement) {
   let html = adsArray.map(({ id, title, company, city, location, remote, technologies, description, weeks, startDate, applicationDeadline, postedDate, contact }) => {
     return `
     <article class="internship-card">
@@ -11,5 +11,5 @@ export function printAds(adsArray) {
         </article>
     `;
   }).join('');
-  document.querySelector('.ads-container').innerHTML = html;
+  adsElement.innerHTML = html;
 }

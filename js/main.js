@@ -16,6 +16,6 @@ let filteredAds = filterActiveAds(internshipsData);
 console.log("Imported data:", internshipsData);
 console.log("Filtered data:", filteredAds);
 
-printAds(filteredAds);
+printAds(filteredAds, adsContainer);
 
 
