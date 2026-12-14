@@ -1,12 +1,13 @@
-export async function fetchData(location) {
+export async function fetchData(location, errorElement) {
   try {
     const response = await fetch(location);
     if (!response.ok) {
-      throw new Error(response.status);
+      throw new Error(`Hämtning av data misslyckades. Status: ${response.status}`);
     }
     return await response.json();
   }
   catch (error) {
-    throw new Error(error);
+    errorElement.innerHTML = error;
+    throw error;
   }
 }
