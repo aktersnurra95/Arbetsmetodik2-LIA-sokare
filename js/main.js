@@ -10,6 +10,8 @@ const documentBody = document.body;
 let filteredAds = filterActiveAds(internshipsData);
 
 console.log("Imported data:", internshipsData);
+console.log("Filtered data:", filteredAds);
+
 printAds(filteredAds);
 
 
