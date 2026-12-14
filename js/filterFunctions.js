@@ -7,3 +7,12 @@ export function filterActiveAds(ads) {
     return deadline >= today;
   });
 }
+
+export function getUniqueTechnologies(ads) {
+  const technologies = ads.flatMap(ad => ad.technologies);
+  const uniqueTechnologies = [...new Set(technologies)];
+
+  uniqueTechnologies.sort();
+
+  return uniqueTechnologies;
+}
