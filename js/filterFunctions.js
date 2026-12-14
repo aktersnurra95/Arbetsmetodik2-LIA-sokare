@@ -16,3 +16,13 @@ export function getUniqueTechnologies(ads) {
 
   return uniqueTechnologies;
 }
+
+export function filterByTechnology(ads, selectedTechnology) {
+  if (selectedTechnology === "") {
+    return ads;
+  }
+
+  return ads.filter(ad => {
+    return ad.technologies.includes(selectedTechnology);
+  });
+}
