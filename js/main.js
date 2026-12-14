@@ -12,6 +12,9 @@ let filteredAds = filterActiveAds(internshipsData);
 const technologies = getUniqueTechnologies(internshipsData);
 
 const technologyFilter = document.querySelector("#technology-filter");
+
+const resetTechnologyFilter = document.querySelector("#reset-technology-filter");
+
 technologies.forEach(technology => {
   const option = document.createElement("option");
 
@@ -21,14 +24,23 @@ technologies.forEach(technology => {
   technologyFilter.appendChild(option);
 });
 
-technologyFilter.addEventListener("change", () => {
+function updateAds() {
   const selectedTechnology = technologyFilter.value;
 
   filteredAds = filterActiveAds(internshipsData);
   filteredAds = filterByTechnology(filteredAds, selectedTechnology);
 
   printAds(filteredAds);
+}
+
+technologyFilter.addEventListener("change", () => {
+  updateAds();
 });
+
+resetTechnologyFilter.addEventListener("click", () => {
+  technologyFilter.value = "";
+  updateAds();
+})
 
 console.log("Imported data:", internshipsData);
 printAds(filteredAds);
