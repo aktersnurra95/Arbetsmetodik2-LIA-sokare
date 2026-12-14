@@ -21,6 +21,15 @@ technologies.forEach(technology => {
   technologyFilter.appendChild(option);
 });
 
+technologyFilter.addEventListener("change", () => {
+  const selectedTechnology = technologyFilter.value;
+
+  filteredAds = filterActiveAds(internshipsData);
+  filteredAds = filterByTechnology(filteredAds, selectedTechnology);
+
+  printAds(filteredAds);
+});
+
 console.log("Imported data:", internshipsData);
 printAds(filteredAds);
 
