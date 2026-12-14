@@ -1,13 +1,15 @@
 import { fetchData } from "./fetchData.js";
 import { printAds } from "./htmlFunctions.js";
+import { filterActiveAds } from "./filterFunctions.js";
 
-const internshipsData = await fetchData('./data/internships.json');
+const internshipsData = await fetchData("./data/internships.json");
 const documentBody = document.body;
 
 //assign filtered data to the following array.
 //it gets rendered by the printAds function
-let filteredAds = internshipsData;
+let filteredAds = filterActiveAds(internshipsData);
 
-console.log('Imported data:', internshipsData);
+console.log("Imported data:", internshipsData);
 printAds(filteredAds);
+
 
