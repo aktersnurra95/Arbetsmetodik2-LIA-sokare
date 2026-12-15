@@ -6,6 +6,9 @@ import { filterByMaxDistance } from "./distanceFilter.js";
 //Get our containers from DOM
 const filtersContainer = document.querySelector('.filters-container');
 const adsContainer = document.querySelector('.ads-container');
+const technologyFilter = document.querySelector("#technology-filter");
+const resetTechnologyFilter = document.querySelector("#reset-technology-filter");
+const maxDistanceButton = document.querySelector("#maxDistanceButton");
 
 //Fetch ads data from file/url and display errors in ads-container
 const internshipsData = await fetchData("./data/internships.json", adsContainer);
@@ -16,9 +19,7 @@ let filteredAds = filterActiveAds(internshipsData);
 
 const technologies = getUniqueTechnologies(internshipsData);
 
-const technologyFilter = document.querySelector("#technology-filter");
 
-const resetTechnologyFilter = document.querySelector("#reset-technology-filter");
 
 technologies.forEach(technology => {
   const option = document.createElement("option");
@@ -45,7 +46,12 @@ technologyFilter.addEventListener("change", () => {
 resetTechnologyFilter.addEventListener("click", () => {
   technologyFilter.value = "";
   updateAds();
-})
+});
+
+maxDistanceButton.addEventListener("click", () => {
+  filteredAds = filterByMaxDistance(filteredAds, fromCoords);
+  printAds(filteredAds, adsContainer);
+});
 
 console.log("Imported data:", internshipsData);
 console.log("Filtered data:", filteredAds);
