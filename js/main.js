@@ -1,7 +1,6 @@
 import { fetchData } from "./fetchData.js";
 import { printAds } from "./htmlFunctions.js";
 import { filterActiveAds, getUniqueTechnologies, filterByTechnology } from "./filterFunctions.js";
-import { filterActiveAds } from "./filterFunctions.js";
 import { filterByMaxDistance } from "./distanceFilter.js";
 
 //Get our containers from DOM
@@ -36,7 +35,7 @@ function updateAds() {
   filteredAds = filterActiveAds(internshipsData);
   filteredAds = filterByTechnology(filteredAds, selectedTechnology);
 
-  printAds(filteredAds);
+  printAds(filteredAds, adsContainer);
 }
 
 technologyFilter.addEventListener("change", () => {
