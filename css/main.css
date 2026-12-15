@@ -1,3 +1,6 @@
+@import "adsStyle.css";
+@import "filtersStyle.css";
+
 * {
   box-sizing: border-box;
 }
@@ -14,39 +17,4 @@ body {
   font-size: 3rem;
   color: #1f2937;
   margin-bottom: 40px;
-}
-
-.filters-container {
-  margin-bottom: 30px;
-}
-
-.ads-container {
-  max-width: 1100px;
-  margin: 0 auto;
-
-  article {
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  article:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  }
-
-  article h2 {
-    margin-top: 0;
-    margin-bottom: 16px;
-    color: #111827;
-  }
-
-  article p {
-    line-height: 1.6;
-    color: #374151;
-  }
 }
