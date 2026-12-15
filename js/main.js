@@ -25,21 +25,23 @@ generateTechnologiesOptions(internshipsData, technologyFilterInput);
 //It gets rendered by the printAds function
 let filteredAds = filterActiveAds(internshipsData);
 
-filtersContainer.classList.contains('active');
-
 //Eventlisteners
+//Add filterAds() to all buttons/eventlisteners to update results on change
 
 //Add class 'active' to the filter container on a value change
 filtersContainer.addEventListener("change", (event) => {
   event.target.parentElement.classList.add('active');
 });
 
-//
+//Global listener for clicks on filters, check for ID of button and do something
 filtersContainer.addEventListener("click", (event) => {
-  const id = event.target.id;
   const element = event.target;
+  const id = element.id;
 
-  if (id == 'technology-filter-reset-btn' || id == 'max-distance-reset-btn') {
+  if (id == 'technology-filter-reset-btn'
+    || id == 'max-distance-reset-btn'
+    || id == 'location-filter-reset-btn'
+    || id == 'remote-filter-reset-btn') {
     element.parentElement.classList.remove('active');
     element.previousElementSibling.value = "";
   }
@@ -48,6 +50,10 @@ filtersContainer.addEventListener("click", (event) => {
     element.previousElementSibling.checked = false;
   }
   else if (id == 'apply-filter-btn') {
+    filterAds();
+  }
+  else if (id == 'reset-filter-btn') {
+    //reset all filters
     filterAds();
   }
 });
@@ -65,7 +71,7 @@ function filterAds() {
 
   filteredAds = filterActiveAds(internshipsData);
   filteredAds = filterByTechnology(filteredAds, selectedTechnology);
-  filteredAds = filterByMaxDistance(filteredAds);
+  filteredAds = filterByMaxDistance(filteredAds /*Add user location object here*/);
 
   printAds(filteredAds, adsContainer);
 }
