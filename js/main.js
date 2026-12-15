@@ -1,61 +1,67 @@
 import { fetchData } from "./fetchData.js";
 import { printAds } from "./htmlFunctions.js";
-import { filterActiveAds, getUniqueTechnologies, filterByTechnology } from "./filterFunctions.js";
+import { filterActiveAds } from "./activeAdsFilter.js";
+import { getUniqueTechnologies, filterByTechnology } from "./technologyFilter.js";
 import { filterByMaxDistance } from "./distanceFilter.js";
 
 //Get our containers from DOM
 const filtersContainer = document.querySelector('.filters-container');
 const adsContainer = document.querySelector('.ads-container');
+
+//Get our inputs from DOM
 const technologyFilterInput = document.querySelector("#technology-filter-input");
 const technologyFilterResetButton = document.querySelector("#technology-filter-reset-btn");
-const maxDistanceButton = document.querySelector("#apply-filter-btn");
+const maxDistanceFilterInput = document.querySelector("#max-distance-input");
+const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset-btn");
+const applyFilterButton = document.querySelector("#apply-filter-btn");
 
 //Fetch ads data from file/url and display errors in ads-container
 const internshipsData = await fetchData("./data/internships.json", adsContainer);
+
+const technologies = getUniqueTechnologies(internshipsData, technologyFilterInput);
 
 //Assign filtered data to the following array.
 //It gets rendered by the printAds function
 let filteredAds = filterActiveAds(internshipsData);
 
-const technologies = getUniqueTechnologies(internshipsData);
+filtersContainer.classList.contains('active');
 
-
-
-technologies.forEach(technology => {
-  const option = document.createElement("option");
-
-  option.textContent = technology;
-  option.value = technology;
-
-  technologyFilterInput.appendChild(option);
-});
-
-function updateAds() {
-  const selectedTechnology = technologyFilterInput.value;
-
-  filteredAds = filterActiveAds(internshipsData);
-  filteredAds = filterByTechnology(filteredAds, selectedTechnology);
-
-  printAds(filteredAds, adsContainer);
-}
-
-technologyFilterInput.addEventListener("change", () => {
-  updateAds();
+//Add eventlisteners
+filtersContainer.addEventListener("change", (event) => {
+  event.target.parentElement.classList.add('active');
+  //filterAds();
 });
 
 technologyFilterResetButton.addEventListener("click", () => {
   technologyFilterInput.value = "";
-  updateAds();
+  technologyFilterInput.parentElement.classList.remove('active');
+  //filterAds();
 });
 
-maxDistanceButton.addEventListener("click", () => {
-  filteredAds = filterByMaxDistance(filteredAds, fromCoords);
-  printAds(filteredAds, adsContainer);
+maxDistanceFilterResetButton.addEventListener("click", () => {
+  maxDistanceFilterInput.value = "";
+  //filterAds();
 });
 
+applyFilterButton.addEventListener("click", () => {
+  filterAds();
+});
+
+//Print ads to DOM
 console.log("Imported data:", internshipsData);
 console.log("Filtered data:", filteredAds);
 
 printAds(filteredAds, adsContainer);
 
+//Functions below
+
+function filterAds() {
+  const selectedTechnology = technologyFilterInput.value;
+
+  filteredAds = filterActiveAds(internshipsData);
+  filteredAds = filterByTechnology(filteredAds, selectedTechnology);
+  filteredAds = filterByMaxDistance(filteredAds);
+
+  printAds(filteredAds, adsContainer);
+}
 
