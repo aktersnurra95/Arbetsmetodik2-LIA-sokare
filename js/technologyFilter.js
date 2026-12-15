@@ -1,13 +1,15 @@
-export function getUniqueTechnologies(ads, technologyFilterInput) {
+function getUniqueTechnologies(ads) {
   const technologies = ads.flatMap(ad => ad.technologies);
   const uniqueTechnologies = [...new Set(technologies)];
 
   uniqueTechnologies.sort();
 
-  generateOptions(uniqueTechnologies, technologyFilterInput);
+  return uniqueTechnologies;
 }
 
-function generateOptions(technologies, technologyFilterInput) {
+export function generateTechnologiesOptions(ads, technologyFilterInput) {
+  const technologies = getUniqueTechnologies(ads);
+
   technologies.forEach(technology => {
     const option = document.createElement("option");
 
