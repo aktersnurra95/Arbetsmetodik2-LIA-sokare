@@ -1,12 +1,18 @@
 import { fetchData } from "./fetchData.js";
 import { printAds } from "./htmlFunctions.js";
 import { filterActiveAds, getUniqueTechnologies, filterByTechnology } from "./filterFunctions.js";
+import { filterActiveAds } from "./filterFunctions.js";
+import { filterByMaxDistance } from "./distanceFilter.js";
 
-const internshipsData = await fetchData("./data/internships.json");
-const documentBody = document.body;
+//Get our containers from DOM
+const filtersContainer = document.querySelector('.filters-container');
+const adsContainer = document.querySelector('.ads-container');
 
-//assign filtered data to the following array.
-//it gets rendered by the printAds function
+//Fetch ads data from file/url and display errors in ads-container
+const internshipsData = await fetchData("./data/internships.json", adsContainer);
+
+//Assign filtered data to the following array.
+//It gets rendered by the printAds function
 let filteredAds = filterActiveAds(internshipsData);
 
 const technologies = getUniqueTechnologies(internshipsData);
@@ -43,6 +49,8 @@ resetTechnologyFilter.addEventListener("click", () => {
 })
 
 console.log("Imported data:", internshipsData);
-printAds(filteredAds);
+console.log("Filtered data:", filteredAds);
+
+printAds(filteredAds, adsContainer);
 
 
