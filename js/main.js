@@ -6,9 +6,9 @@ import { filterByMaxDistance } from "./distanceFilter.js";
 //Get our containers from DOM
 const filtersContainer = document.querySelector('.filters-container');
 const adsContainer = document.querySelector('.ads-container');
-const technologyFilter = document.querySelector("#technology-filter");
-const resetTechnologyFilter = document.querySelector("#reset-technology-filter");
-const maxDistanceButton = document.querySelector("#maxDistanceButton");
+const technologyFilterInput = document.querySelector("#technology-filter-input");
+const technologyFilterResetButton = document.querySelector("#reset-technology-filter-btn");
+const maxDistanceButton = document.querySelector("#apply-filter-btn");
 
 //Fetch ads data from file/url and display errors in ads-container
 const internshipsData = await fetchData("./data/internships.json", adsContainer);
@@ -27,11 +27,11 @@ technologies.forEach(technology => {
   option.textContent = technology;
   option.value = technology;
 
-  technologyFilter.appendChild(option);
+  technologyFilterInput.appendChild(option);
 });
 
 function updateAds() {
-  const selectedTechnology = technologyFilter.value;
+  const selectedTechnology = technologyFilterInput.value;
 
   filteredAds = filterActiveAds(internshipsData);
   filteredAds = filterByTechnology(filteredAds, selectedTechnology);
@@ -39,12 +39,12 @@ function updateAds() {
   printAds(filteredAds, adsContainer);
 }
 
-technologyFilter.addEventListener("change", () => {
+technologyFilterInput.addEventListener("change", () => {
   updateAds();
 });
 
-resetTechnologyFilter.addEventListener("click", () => {
-  technologyFilter.value = "";
+technologyFilterResetButton.addEventListener("click", () => {
+  technologyFilterInput.value = "";
   updateAds();
 });
 

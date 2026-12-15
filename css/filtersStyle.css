@@ -1,3 +1,44 @@
 .filters-container {
   margin-bottom: 30px;
 }
+
+.filter {
+  display: inline-block;
+  width: fit-content;
+  border: 1px solid gray;
+  border-radius: 5px;
+  padding: 5px;
+  margin: 5px 0;
+  background-color: white;
+
+
+  &.active {
+    background-color: white;
+    box-shadow: 2px 2px lightgray inset;
+  }
+
+
+  input,
+  select {
+    background-color: transparent;
+    border: 1px solid gray;
+    border-radius: 3px;
+    padding: 2px;
+  }
+
+
+  button {
+    appearance: none;
+    border: none;
+    background-color: inherit;
+
+    &:hover {
+      color: gray;
+    }
+  }
+
+  #maxDistanceInput {
+    field-sizing: content;
+    min-width: 5ch;
+  }
+}
