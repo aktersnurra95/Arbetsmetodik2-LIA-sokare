@@ -12,6 +12,10 @@ body {
   margin-bottom: 40px;
 }
 
+.filters-container {
+  margin-bottom: 30px;
+}
+
 .ads-container {
   max-width: 1100px;
   margin: 0 auto;
