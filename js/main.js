@@ -27,12 +27,14 @@ let filteredAds = filterActiveAds(internshipsData);
 
 filtersContainer.classList.contains('active');
 
-//Add eventlisteners
+//Eventlisteners
+
+//Add class 'active' to the filter container on a value change
 filtersContainer.addEventListener("change", (event) => {
   event.target.parentElement.classList.add('active');
-  //filterAds();
 });
 
+//
 filtersContainer.addEventListener("click", (event) => {
   const id = event.target.id;
   const element = event.target;
@@ -45,10 +47,9 @@ filtersContainer.addEventListener("click", (event) => {
     element.parentElement.classList.remove('active');
     element.previousElementSibling.checked = false;
   }
-});
-
-applyFilterButton.addEventListener("click", () => {
-  filterAds();
+  else if (id == 'apply-filter-btn') {
+    filterAds();
+  }
 });
 
 //Print ads to DOM
