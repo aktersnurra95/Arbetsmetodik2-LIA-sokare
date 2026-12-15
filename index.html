@@ -11,19 +11,19 @@
 <body>
   <h1 class="title">LIA-sökaren</h1>
   <div class="filters-container">
-    <label for="technology-filter">Filtrera efter teknik</label>
+    <div>
+      <label for="technology-filter">Teknik:</label>
+      <select id="technology-filter">
+        <option value="">Alla tekniker</option>
+      </select>
+      <button type="button" id="reset-technology-filter" title="Rensa teknikfilter">×</button>
+    </div>
 
-    <select id="technology-filter">
-      <option value="">Alla tekniker</option>
-    </select>
-    <button type="button" id="reset-technology-filter">Rensa teknikfilter</button>
-
-
-
-    <label for="maxDistanceInput">Maxavstånd (km):</label>
-    <input type="number" id="maxDistanceInput" min="1" placeholder="T.ex. 50" />
-    <button type="button" id="maxDistanceButton">Filtrera</button>
-
+    <div>
+      <label for="maxDistanceInput">Maxavstånd (km):</label>
+      <input type="number" id="maxDistanceInput" min="1" placeholder="T.ex. 50" size="2" />
+      <button type="button" id="maxDistanceButton">Filtrera</button>
+    </div>
   </div>
   <div class="ads-container"></div>
 
