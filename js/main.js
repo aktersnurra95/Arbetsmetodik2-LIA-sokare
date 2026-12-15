@@ -1,6 +1,7 @@
 import { fetchData } from "./fetchData.js";
 import { printAds } from "./htmlFunctions.js";
 import { filterActiveAds } from "./filterFunctions.js";
+import { filterByMaxDistance } from "./distanceFilter.js";
 
 //Get our containers from DOM
 const filtersContainer = document.querySelector('.filters-container');
