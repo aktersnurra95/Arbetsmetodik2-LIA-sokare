@@ -1,14 +1,19 @@
 .filters-container {
+  max-width: 1100px;
+  margin: 0 auto;
   margin-bottom: 30px;
 }
 
 .filter {
   display: inline-block;
+  height: 35px;
   width: fit-content;
   border: 1px solid gray;
   border-radius: 5px;
   padding: 5px;
+  padding-left: 8px;
   margin: 5px 0;
+  color: #374151;
   background-color: white;
 
 
@@ -17,6 +22,9 @@
     box-shadow: 2px 2px lightgray inset;
   }
 
+  &>* {
+    vertical-align: middle;
+  }
 
   input,
   select {
@@ -31,13 +39,14 @@
     appearance: none;
     border: none;
     background-color: inherit;
+    margin-left: -2px;
 
     &:hover {
       color: gray;
     }
   }
 
-  #maxDistanceInput {
+  #max-distance-input {
     field-sizing: content;
     min-width: 5ch;
   }

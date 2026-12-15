@@ -7,7 +7,7 @@ import { filterByMaxDistance } from "./distanceFilter.js";
 const filtersContainer = document.querySelector('.filters-container');
 const adsContainer = document.querySelector('.ads-container');
 const technologyFilterInput = document.querySelector("#technology-filter-input");
-const technologyFilterResetButton = document.querySelector("#reset-technology-filter-btn");
+const technologyFilterResetButton = document.querySelector("#technology-filter-reset-btn");
 const maxDistanceButton = document.querySelector("#apply-filter-btn");
 
 //Fetch ads data from file/url and display errors in ads-container

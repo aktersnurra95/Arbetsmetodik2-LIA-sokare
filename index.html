@@ -12,17 +12,33 @@
   <h1 class="title">LIA-sökaren</h1>
   <div class="filters-container">
     <div class="filter">
-      <label for="technology-filter">Teknik:</label>
+      <label for="technology-filter-input">Teknik:</label>
       <select id="technology-filter-input">
         <option value="">Alla tekniker</option>
       </select>
-      <button type="button" id="reset-technology-filter-btn" title="Rensa teknikfilter">✕</button>
+      <button type="button" id="technology-filter-reset-btn" title="Rensa teknikfilter">✕</button>
+    </div>
+
+    <div class="filter">
+      <label for="remote-filter-input">Plats/Distans:</label>
+      <select id="remote-filter-input">
+        <option value="">Båda</option>
+        <option value="">På plats</option>
+        <option value="">Distans</option>
+      </select>
+      <button type="button" id="remote-filter-reset-btn" title="Rensa typfilter">✕</button>
     </div>
 
     <div class="filter active">
       <label for="max-distance-input">Maxavstånd (km):</label>
       <input type="number" id="max-distance-input" min="1" placeholder="&infin;" />
-      <button type="button" id="reset-technology-filter-btn" title="Rensa maxavstånd">✕</button>
+      <button type="button" id="technology-filter-reset-btn" title="Rensa maxavstånd">✕</button>
+    </div>
+
+    <div class="filter active">
+      <label for="show-inactive-input">Visa inaktiva annonser:</label>
+      <input type="checkbox" id="show-inactive-input" />
+      <button type="button" id="show-inactive-reset-btn" title="Rensa maxavstånd">✕</button>
     </div>
 
     <div>
