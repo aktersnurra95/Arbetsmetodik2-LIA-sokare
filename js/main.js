@@ -13,6 +13,7 @@ const technologyFilterInput = document.querySelector("#technology-filter-input")
 const technologyFilterResetButton = document.querySelector("#technology-filter-reset-btn");
 const maxDistanceFilterInput = document.querySelector("#max-distance-input");
 const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset-btn");
+const showInactiveResetButton = document.querySelector("#show-inactive-reset-btn");
 const applyFilterButton = document.querySelector("#apply-filter-btn");
 
 //Fetch ads data from file/url and display errors in ads-container
@@ -32,15 +33,18 @@ filtersContainer.addEventListener("change", (event) => {
   //filterAds();
 });
 
-technologyFilterResetButton.addEventListener("click", () => {
-  technologyFilterInput.value = "";
-  technologyFilterInput.parentElement.classList.remove('active');
-  //filterAds();
-});
+filtersContainer.addEventListener("click", (event) => {
+  const id = event.target.id;
+  const element = event.target;
 
-maxDistanceFilterResetButton.addEventListener("click", () => {
-  maxDistanceFilterInput.value = "";
-  //filterAds();
+  if (id == 'technology-filter-reset-btn' || id == 'max-distance-reset-btn') {
+    element.parentElement.classList.remove('active');
+    element.previousElementSibling.value = "";
+  }
+  else if (id == 'show-inactive-reset-btn') {
+    element.parentElement.classList.remove('active');
+    element.previousElementSibling.checked = false;
+  }
 });
 
 applyFilterButton.addEventListener("click", () => {
