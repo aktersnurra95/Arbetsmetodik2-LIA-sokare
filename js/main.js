@@ -1,3 +1,8 @@
+import {
+  addFavorite,
+  removeFavorite,
+  isFavorite,
+} from "./favoriteFunctions.js";
 import { fetchData } from "./fetchData.js";
 import { printAds } from "./htmlFunctions.js";
 import { filterActiveAds } from "./activeAdsFilter.js";
@@ -100,7 +105,21 @@ filtersContainer.addEventListener("click", (event) => {
 //Print ads to DOM
 console.log("Imported data:", internshipsData);
 console.log("Filtered data:", filteredAds);
+adsContainer.addEventListener("click", (event) => {
+  const button = event.target.closest(".favorite-btn");
 
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+
+  if (isFavorite(id)) {
+    removeFavorite(id);
+  } else {
+    addFavorite(id);
+  }
+
+  printAds(filteredAds, adsContainer);
+});
 printAds(filteredAds, adsContainer);
 
 //Functions below
