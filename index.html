@@ -1,12 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="./css/main.css">
-  <title>LIA-sökaren</title>
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <title>LIA-sökaren</title>
+  </head>
 
 <body>
   <h1 class="title">LIA-sökaren</h1>
@@ -23,8 +22,8 @@
       <label for="remote-filter-input">Plats/Distans:</label>
       <select id="remote-filter-input">
         <option value="">Båda</option>
-        <option value="">På plats</option>
-        <option value="">Distans</option>
+        <option value="onsite">På plats</option>
+        <option value="remote">Distans</option>
       </select>
       <button type="button" id="remote-filter-reset-btn" title="Återställ typ">✕</button>
     </div>
@@ -33,8 +32,6 @@
       <label for="location-filter-input">Ort:</label>
       <select id="location-filter-input">
         <option value="">Alla</option>
-        <option value="">Stockholm</option>
-        <option value="">Skåne</option>
       </select>
       <button type="button" id="location-filter-reset-btn" title="Återställ ort">✕</button>
     </div>
