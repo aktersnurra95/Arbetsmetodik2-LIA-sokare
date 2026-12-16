@@ -61,6 +61,12 @@
   text-align: end;
 }
 
+.filter-count {
+  display: inline-block;
+  margin: 5px;
+  color: #757575;
+}
+
 .filter-buttons {
   display: inline-block;
   height: 35px;

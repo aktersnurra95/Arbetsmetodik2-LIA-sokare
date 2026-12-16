@@ -1,4 +1,5 @@
 import { createFavoriteButton } from "./favoriteUI.js";
+
 export function printAds(adsArray, adsElement) {
   let html = adsArray.map(({ id, title, company, city, location, remote, technologies, description, weeks, startDate, applicationDeadline, postedDate, contact }) => {
     return `
@@ -14,4 +15,8 @@ export function printAds(adsArray, adsElement) {
     `;
   }).join('');
   adsElement.innerHTML = html;
+}
+
+export function printFilteredCount(filteredAds, countElement) {
+  countElement.innerHTML = `${filteredAds.length} resultat`;
 }

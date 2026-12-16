@@ -5,7 +5,7 @@ import {
 } from "./favoriteFunctions.js";
 import { getFavoriteAds } from "./favoriteView.js";
 import { fetchData } from "./fetchData.js";
-import { printAds } from "./htmlFunctions.js";
+import { printAds, printFilteredCount } from "./htmlFunctions.js";
 import { filterActiveAds } from "./activeAdsFilter.js";
 import {
   generateTechnologiesOptions,
@@ -21,6 +21,7 @@ import {
 //Get our containers from DOM
 const filtersContainer = document.querySelector(".filters-container");
 const adsContainer = document.querySelector(".ads-container");
+const filterCount = document.querySelector(".filter-count");
 
 //Get our inputs from DOM | REMOVE ANY UNUSED VARIABLES LATER
 const technologyFilterInput = document.querySelector("#technology-filter-input");
@@ -53,6 +54,7 @@ let filteredAds = filterActiveAds(internshipsData);
 
 //Print ads to DOM intially
 printAds(filteredAds, adsContainer);
+printFilteredCount(filteredAds, filterCount);
 
 //Eventlisteners
 //Add filterAds() to all buttons/eventlisteners to update results on change
@@ -151,4 +153,5 @@ function filterAds() {
   }
 
   printAds(filteredAds, adsContainer);
+  printFilteredCount(filteredAds, filterCount);
 }
