@@ -62,7 +62,8 @@ filtersContainer.addEventListener("change", (event) => {
   event.target.parentElement.classList.add("active");
 
   if (event.target.id == "location-filter-input") {
-    //TODO: Enable maxavstånd input
+    //Enable maxavstånd input
+    maxDistanceFilterInput.disabled = false;
   }
 });
 
@@ -82,8 +83,10 @@ filtersContainer.addEventListener("click", (event) => {
   else if (id == "location-filter-reset-btn") {
     element.parentElement.classList.remove("active");
     element.previousElementSibling.value = "";
-
-    //TODO: Disable maxavstånd input
+    //Disable and reset maxavstånd input
+    maxDistanceFilterInput.disabled = true;
+    maxDistanceFilterInput.parentElement.classList.remove("active");
+    maxDistanceFilterInput.value = "";
   }
   else if (id == "show-inactive-reset-btn") {
     element.parentElement.classList.remove("active");

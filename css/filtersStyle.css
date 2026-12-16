@@ -17,7 +17,6 @@
   color: #374151;
   background-color: white;
 
-
   &.active {
     background-color: white;
     box-shadow: 2px 2px lightgray inset;
@@ -25,6 +24,11 @@
 
   &>* {
     vertical-align: middle;
+  }
+
+  &:has(input:disabled) {
+
+    color: #757575;
   }
 
   input,
