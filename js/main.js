@@ -3,6 +3,7 @@ import {
   removeFavorite,
   isFavorite,
 } from "./favoriteFunctions.js";
+import { getFavoriteAds } from "./favoriteView.js";
 import { fetchData } from "./fetchData.js";
 import { printAds } from "./htmlFunctions.js";
 import { filterActiveAds } from "./activeAdsFilter.js";
@@ -87,6 +88,9 @@ filtersContainer.addEventListener("click", (event) => {
     element.previousElementSibling.checked = false;
   } else if (id == "apply-filter-btn") {
     filterAds();
+  } else if (id == "show-favorites-btn") {
+    const favoriteAds = getFavoriteAds(internshipsData);
+    printAds(favoriteAds, adsContainer);
   } else if (id == "reset-filter-btn") {
     filtersContainer.querySelectorAll("select, input").forEach((input) => {
       if (input.type === "checkbox") {
