@@ -1,3 +1,4 @@
+import { createFavoriteButton } from "./favoriteUI.js";
 export function printAds(adsArray, adsElement) {
   let html = adsArray.map(({ id, title, company, city, location, remote, technologies, description, weeks, startDate, applicationDeadline, postedDate, contact }) => {
     return `
@@ -8,6 +9,7 @@ export function printAds(adsArray, adsElement) {
           <p><strong>Tekniker:</strong> ${technologies.join(", ")}</p>
           <p><strong>Omfattning:</strong> ${weeks} veckor | <strong>Sista ansökningsdag:</strong> ${applicationDeadline}</p>
           <p><strong>Kontakt:</strong> ${contact.name} (${contact.email})</p>
+          ${createFavoriteButton(id)}
         </article>
     `;
   }).join('');
