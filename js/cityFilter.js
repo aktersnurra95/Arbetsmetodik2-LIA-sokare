@@ -22,6 +22,6 @@ export function filterByCity(ads, selectedCity) {
   }
 
   return ads.filter((ad) => {
-    return ad.city === selectedCity;
+    return ad.remote || ad.city === selectedCity;
   });
 }

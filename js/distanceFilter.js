@@ -11,5 +11,5 @@ export function distanceInKm(from, to) {
 export function filterByMaxDistance(ads, fromCoords) {
   const maxKm = Number(document.querySelector("#maxDistanceInput")?.value);
   if (!maxKm || !fromCoords) return ads;
-  return ads.filter(ad => ad.location && distanceInKm(fromCoords, ad.location) <= maxKm);
+  return ads.filter(ad => ad.remote || (ad.location && distanceInKm(fromCoords, ad.location) <= maxKm));
 }
