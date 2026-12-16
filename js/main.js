@@ -126,6 +126,12 @@ adsContainer.addEventListener("click", (event) => {
 });
 printAds(filteredAds, adsContainer);
 
+//Update ads count in DOM
+const adsCount = document.querySelector("#ads-count");
+function updateAdsCount(ads) {
+  adsCount.textContent = `${ads.length} annonser matchar din sökning`;
+}
+
 //Functions below
 
 function filterAds() {
@@ -143,4 +149,5 @@ function filterAds() {
   }
 
   printAds(filteredAds, adsContainer);
+  updateAdsCount(filteredAds);
 }

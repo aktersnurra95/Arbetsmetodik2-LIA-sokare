@@ -1,6 +1,6 @@
 @import "adsStyle.css";
 @import "filtersStyle.css";
-
+@import "filteredads.css";
 * {
   box-sizing: border-box;
 }
