@@ -49,11 +49,24 @@
 
   #max-distance-input {
     field-sizing: content;
-    min-width: 5ch;
+    min-width: 7ch;
   }
 }
 
-.filter-buttons {
+.filter-buttons-container {
   margin-top: 5px;
   text-align: end;
+}
+
+.filter-buttons {
+  display: inline-block;
+  height: 35px;
+  width: fit-content;
+  border: 1px solid gray;
+  border-radius: 5px;
+  padding: 5px;
+  padding-left: 8px;
+  margin-bottom: 5px;
+  color: #374151;
+  background-color: white;
 }
