@@ -26,10 +26,10 @@ const filterCount = document.querySelector(".filter-count");
 //Get our inputs from DOM | REMOVE ANY UNUSED VARIABLES LATER
 const technologyFilterInput = document.querySelector("#technology-filter-input");
 const locationFilterInput = document.querySelector("#location-filter-input");
-const technologyFilterResetButton = document.querySelector("#technology-filter-reset-btn",);
+const technologyFilterResetButton = document.querySelector("#technology-filter-reset-btn");
 const maxDistanceFilterInput = document.querySelector("#max-distance-input");
-const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset-btn",);
-const showInactiveResetButton = document.querySelector("#show-inactive-reset-btn",);
+const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset-btn");
+const showInactiveInput = document.querySelector("#show-inactive-input");
 const applyFilterButton = document.querySelector("#apply-filter-btn");
 
 //Fetch ads data from file/url and display errors in ads-container
@@ -100,6 +100,7 @@ filtersContainer.addEventListener("click", (event) => {
   else if (id == "show-favorites-btn") {
     const favoriteAds = getFavoriteAds(internshipsData);
     printAds(favoriteAds, adsContainer);
+    printFilteredCount(favoriteAds, filterCount);
   }
   else if (id == "reset-filter-btn") {
     filtersContainer.querySelectorAll("select, input").forEach((input) => {
@@ -142,7 +143,12 @@ function filterAds() {
   const selectedCity = locationFilterInput.value;
   const fromCoords = getCityCoordinates(internshipsData, selectedCity);
 
-  filteredAds = filterActiveAds(internshipsData);
+  filteredAds = internshipsData;
+
+  if (!showInactiveInput.checked) {
+    filteredAds = filterActiveAds(filteredAds);
+  }
+
   filteredAds = filterByTechnology(filteredAds, selectedTechnology);
 
   if (maxDistanceFilterInput.value === "") {
