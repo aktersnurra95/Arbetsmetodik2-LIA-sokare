@@ -17,6 +17,7 @@ import {
   getCityCoordinates,
   filterByCity,
 } from "./cityFilter.js";
+import { filterByRemote } from "./remoteFilter.js";
 
 //Get our containers from DOM
 const filtersContainer = document.querySelector(".filters-container");
@@ -26,7 +27,7 @@ const filterCount = document.querySelector(".filter-count");
 //Get our inputs from DOM | REMOVE ANY UNUSED VARIABLES LATER
 const technologyFilterInput = document.querySelector("#technology-filter-input");
 const locationFilterInput = document.querySelector("#location-filter-input");
-const technologyFilterResetButton = document.querySelector("#technology-filter-reset-btn");
+const remoteFilterInput = document.querySelector("#remote-filter-input");
 const maxDistanceFilterInput = document.querySelector("#max-distance-input");
 const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset-btn");
 const showInactiveInput = document.querySelector("#show-inactive-input");
@@ -101,6 +102,7 @@ filtersContainer.addEventListener("click", (event) => {
     const favoriteAds = getFavoriteAds(internshipsData);
     printAds(favoriteAds, adsContainer);
     printFilteredCount(favoriteAds, filterCount);
+    //TODO: 'hide' favorites if pressed when favorites are shown
   }
   else if (id == "reset-filter-btn") {
     filtersContainer.querySelectorAll("select, input").forEach((input) => {
@@ -133,7 +135,8 @@ adsContainer.addEventListener("click", (event) => {
   }
 
   printAds(filteredAds, adsContainer);
-  //TODO: Don't redraw all ads after added favorite, only change button.
+  //TODO: Don't redraw all ads after added/removed favorite, only change button.
+  //If in favorites view, redraw favorite ads.
 });
 
 //Functions below
@@ -157,6 +160,8 @@ function filterAds() {
   else {
     filteredAds = filterByMaxDistance(filteredAds, fromCoords);
   }
+
+  filteredAds = filterByRemote(filteredAds, remoteFilterInput.value);
 
   printAds(filteredAds, adsContainer);
   printFilteredCount(filteredAds, filterCount);
