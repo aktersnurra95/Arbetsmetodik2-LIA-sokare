@@ -33,6 +33,7 @@ const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset
 const showInactiveInput = document.querySelector("#show-inactive-input");
 const applyFilterButton = document.querySelector("#apply-filter-btn");
 
+//Store values so we dont have to run functions on every filter run
 //Store whether you are in the favorites view or not
 let favoritesView = false;
 
