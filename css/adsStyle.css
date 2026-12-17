@@ -1,0 +1,81 @@
+.ads-container {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  article {
+    position: relative;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    padding-bottom: 5px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  article h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #111827;
+    float: left;
+  }
+
+  .favorite-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    margin: 5px;
+    /*float: right;*/
+    appearance: none;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    text-align: center;
+
+    font-size: 1.5em;
+  }
+
+  article p {
+    clear: both;
+    line-height: 1.6;
+    color: #374151;
+  }
+
+  .no-results {
+    text-align: center;
+  }
+}
+
+/* Heart by paomedia
+Source: https://www.svgrepo.com/svg/362109/heart/
+License: PD — https://www.svgrepo.com/page/licensing/#PD
+Author/source link: https://github.com/paomedia/small-n-flat
+ Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  */
+
+.icon-filled-heart {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3Ardf%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Acc%3D%22http%3A%2F%2Fcreativecommons.org%2Fns%23%22%20xmlns%3Adc%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Felements%2F1.1%2F%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%2024%2024%22%20version%3D%221.1%22%3E%0A%20%3Cg%20transform%3D%22translate(0%20-1028.4)%22%3E%0A%20%20%3Cpath%20d%3D%22m7%201031.4c-1.5355%200-3.0784%200.5-4.25%201.7-2.3431%202.4-2.2788%206.1%200%208.5l9.25%209.8%209.25-9.8c2.279-2.4%202.343-6.1%200-8.5-2.343-2.3-6.157-2.3-8.5%200l-0.75%200.8-0.75-0.8c-1.172-1.2-2.7145-1.7-4.25-1.7z%22%20fill%3D%22%23e74c3c%22%2F%3E%0A%20%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+}
+
+
+
+/* Heart by paomedia
+Source: https://www.svgrepo.com/svg/362109/heart/
+License: PD — https://www.svgrepo.com/page/licensing/#PD
+Author/source link: https://github.com/paomedia/small-n-flat
+ Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  */
+
+.icon-empty-heart {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20width%3D%22200px%22%20height%3D%22200px%22%20viewBox%3D%22-1.2%20-1.2%2026.4%2026.4%22%20xmlns%3Ardf%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20xmlns%3Acc%3D%22http%3A%2F%2Fcreativecommons.org%2Fns%23%22%20xmlns%3Adc%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Felements%2F1.1%2F%22%20fill%3D%22%23595959%22%20style%3D%22width%3A%20200px%3B%20height%3A%20200px%3B%20color%3A%20rgb(89%2C%2089%2C%2089)%3B%22%20stroke%3D%22%23595959%22%20stroke-width%3D%221.9200000000000004%22%3E%3Cg%20id%3D%22SVGRepo_bgCarrier%22%20stroke-width%3D%220%22%2F%3E%3Cg%20id%3D%22SVGRepo_tracerCarrier%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20id%3D%22SVGRepo_iconCarrier%22%3E%3C!--%20Uploaded%20to%3A%20SVG%20Repo%2C%20www.svgrepo.com%2C%20Generator%3A%20SVG%20Repo%20Mixer%20Tools%20--%3E%20%3Cg%20transform%3D%22translate(0%20-1028.4)%22%3E%20%3Cpath%20d%3D%22m7%201031.4c-1.5355%200-3.0784%200.5-4.25%201.7-2.3431%202.4-2.2788%206.1%200%208.5l9.25%209.8%209.25-9.8c2.279-2.4%202.343-6.1%200-8.5-2.343-2.3-6.157-2.3-8.5%200l-0.75%200.8-0.75-0.8c-1.172-1.2-2.7145-1.7-4.25-1.7z%22%20fill%3D%22%23ffffff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fg%3E%3C%2Fsvg%3E");
+}

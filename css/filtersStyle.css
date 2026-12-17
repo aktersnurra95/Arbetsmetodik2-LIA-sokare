@@ -1,0 +1,81 @@
+.filters-container {
+  width: fit-content;
+  max-width: 1500px;
+  margin: 0 auto;
+  margin-bottom: 30px;
+}
+
+.filter {
+  display: inline-block;
+  height: 35px;
+  width: fit-content;
+  border: 1px solid gray;
+  border-radius: 5px;
+  padding: 5px;
+  padding-left: 8px;
+  margin-bottom: 5px;
+  color: #374151;
+  background-color: white;
+
+  &.active {
+    background-color: white;
+    box-shadow: 2px 2px lightgray inset;
+  }
+
+  &>* {
+    vertical-align: middle;
+  }
+
+  &:has(input:disabled) {
+
+    color: #757575;
+  }
+
+  input,
+  select {
+    background-color: transparent;
+    border: 1px solid gray;
+    border-radius: 3px;
+    padding: 2px;
+  }
+
+  button {
+    appearance: none;
+    border: none;
+    background-color: inherit;
+    margin-left: -2px;
+
+    &:hover {
+      color: gray;
+    }
+  }
+
+  #max-distance-input {
+    field-sizing: content;
+    min-width: 7ch;
+  }
+}
+
+.filter-buttons-container {
+  margin-top: 5px;
+  text-align: end;
+}
+
+.filter-count {
+  display: inline-block;
+  margin: 5px;
+  color: #757575;
+}
+
+.filter-buttons {
+  display: inline-block;
+  height: 35px;
+  width: fit-content;
+  border: 1px solid gray;
+  border-radius: 5px;
+  padding: 5px;
+  padding-left: 8px;
+  margin-bottom: 5px;
+  color: #374151;
+  background-color: white;
+}

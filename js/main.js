@@ -1,24 +1,168 @@
-const internshipsData = await fetchData('./data/internships.json');
-const documentBody = document.body;
+import {
+  addFavorite,
+  removeFavorite,
+  isFavorite,
+} from "./favoriteFunctions.js";
+import { getFavoriteAds } from "./favoriteView.js";
+import { fetchData } from "./fetchData.js";
+import { printAds, printFilteredCount } from "./htmlFunctions.js";
+import { filterActiveAds } from "./activeAdsFilter.js";
+import {
+  generateTechnologiesOptions,
+  filterByTechnology,
+} from "./technologyFilter.js";
+import { filterByMaxDistance } from "./distanceFilter.js";
+import {
+  getUniqueCities,
+  getCityCoordinates,
+  filterByCity,
+} from "./cityFilter.js";
+import { filterByRemote } from "./remoteFilter.js";
 
-async function fetchData(location) {
-  try {
-    const response = await fetch(location);
-    if (!response.ok) {
-      throw new Error(response.status);
-    }
-    return await response.json();
-  }
-  catch (error) {
-    throw new Error(error);
-  }
-}
+//Get our containers from DOM
+const filtersContainer = document.querySelector(".filters-container");
+const adsContainer = document.querySelector(".ads-container");
+const filterCount = document.querySelector(".filter-count");
 
-console.log('Imported data:', internshipsData);
+//Get our inputs from DOM | REMOVE ANY UNUSED VARIABLES LATER
+const technologyFilterInput = document.querySelector("#technology-filter-input");
+const locationFilterInput = document.querySelector("#location-filter-input");
+const remoteFilterInput = document.querySelector("#remote-filter-input");
+const maxDistanceFilterInput = document.querySelector("#max-distance-input");
+const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset-btn");
+const showInactiveInput = document.querySelector("#show-inactive-input");
+const applyFilterButton = document.querySelector("#apply-filter-btn");
 
-//temporarily display all object in DOM
-internshipsData.forEach(item => {
-  const p = document.createElement('p');
-  p.textContent = Object.entries(item).map(([key, value]) => `${key}: ${value}`).join('\r\n');
-  documentBody.append(p);
+//Fetch ads data from file/url and display errors in ads-container
+const internshipsData = await fetchData("./data/internships.json", adsContainer);
+
+generateTechnologiesOptions(internshipsData, technologyFilterInput);
+
+//TODO: Move into city filter (optional)
+const cities = getUniqueCities(internshipsData);
+cities.forEach((city) => {
+  const option = document.createElement("option");
+
+  option.textContent = city;
+  option.value = city;
+
+  locationFilterInput.appendChild(option);
 });
+
+//Assign filtered data to the following array.
+//It gets rendered by the printAds function
+let filteredAds = filterActiveAds(internshipsData);
+
+//Print ads to DOM intially
+printAds(filteredAds, adsContainer);
+printFilteredCount(filteredAds, filterCount);
+
+//Eventlisteners
+//Add filterAds() to all buttons/eventlisteners to update results on change
+
+//Add class 'active' to the filter container on a value change
+filtersContainer.addEventListener("change", (event) => {
+  event.target.parentElement.classList.add("active");
+
+  if (event.target.id == "location-filter-input") {
+    //Enable maxavstånd input
+    maxDistanceFilterInput.disabled = false;
+  }
+});
+
+//Global listener for clicks on filters, check for ID of button and do something
+filtersContainer.addEventListener("click", (event) => {
+  const element = event.target;
+  const id = element.id;
+
+  if (
+    id == "technology-filter-reset-btn" ||
+    id == "max-distance-reset-btn" ||
+    id == "remote-filter-reset-btn"
+  ) {
+    element.parentElement.classList.remove("active");
+    element.previousElementSibling.value = "";
+  }
+  else if (id == "location-filter-reset-btn") {
+    element.parentElement.classList.remove("active");
+    element.previousElementSibling.value = "";
+    //Disable and reset maxavstånd input
+    maxDistanceFilterInput.disabled = true;
+    maxDistanceFilterInput.parentElement.classList.remove("active");
+    maxDistanceFilterInput.value = "";
+  }
+  else if (id == "show-inactive-reset-btn") {
+    element.parentElement.classList.remove("active");
+    element.previousElementSibling.checked = false;
+  }
+  else if (id == "apply-filter-btn") {
+    filterAds();
+  }
+  else if (id == "show-favorites-btn") {
+    const favoriteAds = getFavoriteAds(internshipsData);
+    printAds(favoriteAds, adsContainer);
+    printFilteredCount(favoriteAds, filterCount);
+    //TODO: 'hide' favorites if pressed when favorites are shown
+  }
+  else if (id == "reset-filter-btn") {
+    filtersContainer.querySelectorAll("select, input").forEach((input) => {
+      if (input.type === "checkbox") {
+        input.checked = false;
+      }
+      else {
+        input.value = "";
+      }
+
+      input.parentElement.classList.remove("active");
+    });
+
+    filterAds();
+  }
+});
+
+adsContainer.addEventListener("click", (event) => {
+  const button = event.target.closest(".favorite-btn");
+
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+
+  if (isFavorite(id)) {
+    removeFavorite(id);
+  }
+  else {
+    addFavorite(id);
+  }
+
+  printAds(filteredAds, adsContainer);
+  //TODO: Don't redraw all ads after added/removed favorite, only change button.
+  //If in favorites view, redraw favorite ads.
+});
+
+//Functions below
+
+function filterAds() {
+  const selectedTechnology = technologyFilterInput.value;
+  const selectedCity = locationFilterInput.value;
+  const fromCoords = getCityCoordinates(internshipsData, selectedCity);
+
+  filteredAds = internshipsData;
+
+  if (!showInactiveInput.checked) {
+    filteredAds = filterActiveAds(filteredAds);
+  }
+
+  filteredAds = filterByTechnology(filteredAds, selectedTechnology);
+
+  if (maxDistanceFilterInput.value === "") {
+    filteredAds = filterByCity(filteredAds, selectedCity);
+  }
+  else {
+    filteredAds = filterByMaxDistance(filteredAds, fromCoords);
+  }
+
+  filteredAds = filterByRemote(filteredAds, remoteFilterInput.value);
+
+  printAds(filteredAds, adsContainer);
+  printFilteredCount(filteredAds, filterCount);
+}
