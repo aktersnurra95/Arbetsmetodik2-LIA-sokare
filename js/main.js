@@ -68,6 +68,8 @@ filtersContainer.addEventListener("change", (event) => {
     //Enable maxavstånd input
     maxDistanceFilterInput.disabled = false;
   }
+
+  filterAds();
 });
 
 //Global listener for clicks on filters, check for ID of button and do something
@@ -75,27 +77,39 @@ filtersContainer.addEventListener("click", (event) => {
   const element = event.target;
   const id = element.id;
 
-  if (
-    id == "technology-filter-reset-btn" ||
-    id == "max-distance-reset-btn" ||
-    id == "remote-filter-reset-btn"
-  ) {
-    element.parentElement.classList.remove("active");
-    element.previousElementSibling.value = "";
-  }
-  else if (id == "location-filter-reset-btn") {
-    element.parentElement.classList.remove("active");
-    element.previousElementSibling.value = "";
-    //Disable and reset maxavstånd input
-    maxDistanceFilterInput.disabled = true;
-    maxDistanceFilterInput.parentElement.classList.remove("active");
-    maxDistanceFilterInput.value = "";
-  }
-  else if (id == "show-inactive-reset-btn") {
-    element.parentElement.classList.remove("active");
-    element.previousElementSibling.checked = false;
-  }
-  else if (id == "apply-filter-btn") {
+  if (element.nodeName == "BUTTON" && id != "show-favorites-btn") {
+    if (
+      id == "technology-filter-reset-btn" ||
+      id == "max-distance-reset-btn" ||
+      id == "remote-filter-reset-btn"
+    ) {
+      element.parentElement.classList.remove("active");
+      element.previousElementSibling.value = "";
+    }
+    else if (id == "location-filter-reset-btn") {
+      element.parentElement.classList.remove("active");
+      element.previousElementSibling.value = "";
+      //Disable and reset maxavstånd input
+      maxDistanceFilterInput.disabled = true;
+      maxDistanceFilterInput.parentElement.classList.remove("active");
+      maxDistanceFilterInput.value = "";
+    }
+    else if (id == "show-inactive-reset-btn") {
+      element.parentElement.classList.remove("active");
+      element.previousElementSibling.checked = false;
+    }
+    else if (id == "reset-filter-btn") {
+      filtersContainer.querySelectorAll("select, input").forEach((input) => {
+        if (input.type === "checkbox") {
+          input.checked = false;
+        }
+        else {
+          input.value = "";
+        }
+        maxDistanceFilterInput.disabled = true;
+        input.parentElement.classList.remove("active");
+      });
+    }
     filterAds();
   }
   else if (id == "show-favorites-btn") {
@@ -103,20 +117,6 @@ filtersContainer.addEventListener("click", (event) => {
     printAds(favoriteAds, adsContainer);
     printFilteredCount(favoriteAds, filterCount);
     //TODO: 'hide' favorites if pressed when favorites are shown
-  }
-  else if (id == "reset-filter-btn") {
-    filtersContainer.querySelectorAll("select, input").forEach((input) => {
-      if (input.type === "checkbox") {
-        input.checked = false;
-      }
-      else {
-        input.value = "";
-      }
-      maxDistanceFilterInput.disabled = true;
-      input.parentElement.classList.remove("active");
-    });
-
-    filterAds();
   }
 });
 

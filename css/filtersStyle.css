@@ -87,4 +87,15 @@
   margin-bottom: 5px;
   color: #374151;
   background-color: white;
+
+  button {
+    appearance: none;
+    border: none;
+    background-color: inherit;
+    margin-left: -2px;
+
+    &:hover {
+      color: gray;
+    }
+  }
 }
