@@ -46,6 +46,10 @@
     line-height: 1.6;
     color: #374151;
   }
+
+  .no-results {
+    text-align: center;
+  }
 }
 
 /* Heart by paomedia

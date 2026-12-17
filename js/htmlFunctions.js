@@ -1,8 +1,12 @@
 import { createFavoriteButton } from "./favoriteUI.js";
 
 export function printAds(adsArray, adsElement) {
-  let html = adsArray.map(({ id, title, company, city, location, remote, technologies, description, weeks, startDate, applicationDeadline, postedDate, contact }) => {
-    return `
+  if (adsArray.length == 0) {
+    adsElement.innerHTML = `<p class="no-results">Inga resultat</p>`;
+  }
+  else {
+    let html = adsArray.map(({ id, title, company, city, location, remote, technologies, description, weeks, startDate, applicationDeadline, postedDate, contact }) => {
+      return `
     <article class="internship-card">
       <h2>${title}</h2>
       <p><strong>${company}</strong> — ${city}${remote ? " (Distans)" : ""}</p>
@@ -13,8 +17,9 @@ export function printAds(adsArray, adsElement) {
       ${createFavoriteButton(id)}
     </article>
     `;
-  }).join('');
-  adsElement.innerHTML = html;
+    }).join('');
+    adsElement.innerHTML = html;
+  }
 }
 
 export function printFilteredCount(filteredAds, countElement) {
