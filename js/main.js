@@ -33,6 +33,9 @@ const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset
 const showInactiveInput = document.querySelector("#show-inactive-input");
 const applyFilterButton = document.querySelector("#apply-filter-btn");
 
+//Store whether you are in the favorites view or not
+let favoritesView = false;
+
 //Fetch ads data from file/url and display errors in ads-container
 const internshipsData = await fetchData("./data/internships.json", adsContainer);
 
@@ -113,10 +116,17 @@ filtersContainer.addEventListener("click", (event) => {
     filterAds();
   }
   else if (id == "show-favorites-btn") {
-    const favoriteAds = getFavoriteAds(internshipsData);
-    printAds(favoriteAds, adsContainer);
-    printFilteredCount(favoriteAds, filterCount);
-    //TODO: 'hide' favorites if pressed when favorites are shown
+    if (!favoritesView) {
+      const favoriteAds = getFavoriteAds(internshipsData);
+      printAds(favoriteAds, adsContainer);
+      printFilteredCount(favoriteAds, filterCount);
+      favoritesView = true;
+    }
+    else {
+      printAds(filteredAds, adsContainer);
+      printFilteredCount(filteredAds, filterCount);
+      favoritesView = false;
+    }
   }
 });
 
@@ -134,9 +144,7 @@ adsContainer.addEventListener("click", (event) => {
     addFavorite(id);
   }
 
-  printAds(filteredAds, adsContainer);
-  //TODO: Don't redraw all ads after added/removed favorite, only change button.
-  //If in favorites view, redraw favorite ads.
+  printAds(!favoritesView ? filteredAds : getFavoriteAds(internshipsData), adsContainer);
 });
 
 //Functions below
@@ -165,4 +173,6 @@ function filterAds() {
 
   printAds(filteredAds, adsContainer);
   printFilteredCount(filteredAds, filterCount);
+
+  favoritesView = false;
 }
