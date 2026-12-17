@@ -13,7 +13,7 @@ export function printAds(adsArray, adsElement) {
       <p>${description}</p>
       <p><strong>Tekniker:</strong> ${technologies.join(", ")}</p>
       <p><strong>Omfattning:</strong> ${weeks} veckor | <strong>Sista ansökningsdag:</strong> ${applicationDeadline}</p>
-      <p><strong>Kontakt:</strong> ${contact.name} (${contact.email})</p>
+      <p><strong>Kontakt:</strong> ${contact.name} (<a href="mailto:${contact.email}">${contact.email}</a>)</p>
       ${createFavoriteButton(id)}
     </article>
     `;

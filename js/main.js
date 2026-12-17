@@ -112,7 +112,7 @@ filtersContainer.addEventListener("click", (event) => {
       else {
         input.value = "";
       }
-
+      maxDistanceFilterInput.disabled = true;
       input.parentElement.classList.remove("active");
     });
 

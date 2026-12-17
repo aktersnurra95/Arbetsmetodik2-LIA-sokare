@@ -47,6 +47,10 @@
     color: #374151;
   }
 
+  article a {
+    color: #6889be;
+  }
+
   .no-results {
     text-align: center;
   }

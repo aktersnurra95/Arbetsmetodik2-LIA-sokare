@@ -19,7 +19,7 @@
 
   &.active {
     background-color: white;
-    box-shadow: 2px 2px lightgray inset;
+    box-shadow: 0px 2px #0075FF inset;
   }
 
   &>* {
@@ -27,8 +27,11 @@
   }
 
   &:has(input:disabled) {
-
     color: #757575;
+
+    button {
+      color: #757575;
+    }
   }
 
   input,
@@ -37,6 +40,12 @@
     border: 1px solid gray;
     border-radius: 3px;
     padding: 2px;
+
+    outline-color: gray;
+
+    &:focus {
+      border: 2px solid #0075FF inset;
+    }
   }
 
   button {
