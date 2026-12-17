@@ -92,7 +92,10 @@
     appearance: none;
     border: none;
     background-color: inherit;
-    margin-left: -2px;
+    margin-left: -6px;
+    height: 24px;
+    padding-top: 0;
+    padding-left: 8px;
 
     &:hover {
       color: gray;
