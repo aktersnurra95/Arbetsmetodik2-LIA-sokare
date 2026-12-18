@@ -1,6 +1,6 @@
 import {
   getCustomInternships,
-  removeCustomInternship
+  removeCustomInternship,
 } from "./internshipStorage.js";
 import {
   addFavorite,
@@ -14,6 +14,7 @@ import { filterActiveAds } from "./activeAdsFilter.js";
 import {
   generateTechnologiesOptions,
   filterByTechnology,
+  renderSelectedTechnologies,
 } from "./technologyFilter.js";
 import { filterByMaxDistance } from "./distanceFilter.js";
 import {
@@ -30,18 +31,29 @@ const adsContainer = document.querySelector(".ads-container");
 const filterCount = document.querySelector(".filter-count");
 
 //Get our inputs from DOM | REMOVE ANY UNUSED VARIABLES LATER
-const technologyFilterInput = document.querySelector("#technology-filter-input");
+const technologyFilterInput = document.querySelector(
+  "#technology-filter-input",
+);
 const locationFilterInput = document.querySelector("#location-filter-input");
 const remoteFilterInput = document.querySelector("#remote-filter-input");
 const maxDistanceFilterInput = document.querySelector("#max-distance-input");
-const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset-btn");
+const maxDistanceFilterResetButton = document.querySelector(
+  "#max-distance-reset-btn",
+);
 const showInactiveInput = document.querySelector("#show-inactive-input");
 const searchInput = document.querySelector("#search-input");
+const selectedTechnologiesContainer = document.querySelector(
+  "#selected-technologies",
+);
+const technologyDropdownButton = document.querySelector(
+  "#technology-dropdown-btn",
+);
 
 //Store values so we dont have to run functions on every filter run
 //Store whether you are in the favorites view or not
 let favoritesView = false;
 let foundCity;
+const selectedTechnologies = [];
 
 //Fetch ads data from file/url and display errors in ads-container
 const originalAds = await fetchData("./data/internships.json", adsContainer);
@@ -79,11 +91,72 @@ window.addEventListener("custom-internship-added", (event) => {
 });
 
 //Eventlisteners
+technologyDropdownButton.addEventListener("click", () => {
+  technologyFilterInput.hidden = !technologyFilterInput.hidden;
+
+  technologyDropdownButton.setAttribute(
+    "aria-expanded",
+    String(!technologyFilterInput.hidden),
+  );
+});
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".technology-dropdown")) {
+    technologyFilterInput.hidden = true;
+
+    technologyDropdownButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !technologyFilterInput.hidden) {
+    technologyFilterInput.hidden = true;
+
+    technologyDropdownButton.setAttribute("aria-expanded", "false");
+
+    technologyDropdownButton.focus();
+  }
+});
+
+selectedTechnologiesContainer.addEventListener("click", (event) => {
+  const tag = event.target.closest(".technology-tag");
+
+  if (!tag) return;
+
+  const technology = tag.dataset.technology;
+  const index = selectedTechnologies.indexOf(technology);
+
+  if (index !== -1) {
+    selectedTechnologies.splice(index, 1);
+  }
+
+  updateTechnologySelection();
+  filterAds();
+});
+
 //Add filterAds() to all buttons/eventlisteners to update results on change
 
 //Add class 'active' to the filter container on a value change
 filtersContainer.addEventListener("change", async (event) => {
   event.target.parentElement.classList.add("active");
+
+  if (technologyFilterInput.contains(event.target)) {
+    const technology = event.target.value;
+
+    if (event.target.checked) {
+      if (!selectedTechnologies.includes(technology)) {
+        selectedTechnologies.push(technology);
+      }
+    } else {
+      const index = selectedTechnologies.indexOf(technology);
+
+      if (index !== -1) {
+        selectedTechnologies.splice(index, 1);
+      }
+    }
+
+    updateTechnologySelection();
+  }
 
   if (event.target.id == "search-input") {
     if (searchInput.value != "") {
@@ -91,8 +164,7 @@ filtersContainer.addEventListener("change", async (event) => {
       if (!foundCity) {
         searchInput.value = "";
         searchInput.placeholder = "Orten hittades inte";
-      }
-      else {
+      } else {
         searchInput.value = foundCity.city;
         searchInput.placeholder = foundCity.city;
       }
@@ -109,9 +181,20 @@ filtersContainer.addEventListener("click", (event) => {
   const element = event.target;
   const id = element.id;
 
+  if (
+    id === "technology-dropdown-btn" ||
+    element.closest("#selected-technologies")
+  ) {
+    return;
+  }
+
   if (element.nodeName == "BUTTON" && id != "show-favorites-btn") {
     switch (id) {
       case "technology-filter-reset-btn":
+        selectedTechnologies.length = 0;
+        updateTechnologySelection();
+        break;
+
       case "max-distance-reset-btn":
       case "remote-filter-reset-btn":
       case "location-filter-reset-btn":
@@ -136,11 +219,13 @@ filtersContainer.addEventListener("click", (event) => {
         break;
 
       case "reset-filter-btn":
+        selectedTechnologies.length = 0;
+        updateTechnologySelection();
+
         filtersContainer.querySelectorAll("select, input").forEach((input) => {
           if (input.type === "checkbox") {
             input.checked = false;
-          }
-          else {
+          } else {
             input.value = "";
           }
           maxDistanceFilterInput.disabled = true;
@@ -152,15 +237,13 @@ filtersContainer.addEventListener("click", (event) => {
         break;
     }
     filterAds();
-  }
-  else if (id == "show-favorites-btn") {
+  } else if (id == "show-favorites-btn") {
     if (!favoritesView) {
       const favoriteAds = getFavoriteAds(internshipsData);
       printAds(favoriteAds, adsContainer);
       printFilteredCount(favoriteAds, filterCount);
       favoritesView = true;
-    }
-    else {
+    } else {
       printAds(filteredAds, adsContainer);
       printFilteredCount(filteredAds, filterCount);
       favoritesView = false;
@@ -176,13 +259,13 @@ adsContainer.addEventListener("click", (event) => {
   const id = Number(button.dataset.id);
 
   // Only allow removing custom internships
-  if (!getCustomInternships().some(ad => ad.id === id)) return;
+  if (!getCustomInternships().some((ad) => ad.id === id)) return;
 
   if (!window.confirm("Vill du ta bort den här annonsen?")) return;
 
   removeCustomInternship(id);
 
-  const index = internshipsData.findIndex(ad => ad.id === id);
+  const index = internshipsData.findIndex((ad) => ad.id === id);
 
   if (index !== -1) {
     internshipsData.splice(index, 1);
@@ -200,22 +283,21 @@ adsContainer.addEventListener("click", (event) => {
 
   if (isFavorite(id)) {
     removeFavorite(id);
-  }
-  else {
+  } else {
     addFavorite(id);
   }
 
-  printAds(!favoritesView ? filteredAds : getFavoriteAds(internshipsData), adsContainer);
+  printAds(
+    !favoritesView ? filteredAds : getFavoriteAds(internshipsData),
+    adsContainer,
+  );
 });
 
 //Functions below
 
 async function filterAds() {
-  const selectedTechnology = technologyFilterInput.value;
   const selectedCity = locationFilterInput.value;
   const fromCoords = getCityCoordinates(internshipsData, selectedCity);
-
-
 
   filteredAds = internshipsData;
 
@@ -223,7 +305,7 @@ async function filterAds() {
     filteredAds = filterActiveAds(filteredAds);
   }
 
-  filteredAds = filterByTechnology(filteredAds, selectedTechnology);
+  filteredAds = filterByTechnology(filteredAds, selectedTechnologies);
 
   filteredAds = filterByCity(filteredAds, selectedCity);
 
@@ -235,4 +317,28 @@ async function filterAds() {
   printFilteredCount(filteredAds, filterCount);
 
   favoritesView = false;
+}
+
+function updateTechnologySelection() {
+  technologyFilterInput
+    .querySelectorAll('input[type="checkbox"]')
+    .forEach((checkbox) => {
+      checkbox.checked = selectedTechnologies.includes(checkbox.value);
+    });
+
+  renderSelectedTechnologies(
+    selectedTechnologies,
+    selectedTechnologiesContainer,
+  );
+
+  technologyDropdownButton.textContent =
+    selectedTechnologies.length === 0
+      ? "Välj tekniker ▾"
+      : selectedTechnologies.length === 1
+        ? "1 vald teknik ▾"
+        : `${selectedTechnologies.length} valda tekniker ▾`;
+
+  technologyDropdownButton
+    .closest(".filter")
+    .classList.toggle("active", selectedTechnologies.length > 0);
 }
