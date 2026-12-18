@@ -67,12 +67,23 @@ printFilteredCount(filteredAds, filterCount);
 //Add filterAds() to all buttons/eventlisteners to update results on change
 
 //Add class 'active' to the filter container on a value change
-filtersContainer.addEventListener("change", (event) => {
+filtersContainer.addEventListener("change", async (event) => {
   event.target.parentElement.classList.add("active");
 
-  if (event.target.id == "location-filter-input") {
-    //Enable maxavstånd input
-    maxDistanceFilterInput.disabled = false;
+  if (event.target.id == "search-input") {
+    if (searchInput.value != "") {
+      foundCity = await getLocationByCitySearch(searchInput.value);
+      if (!foundCity) {
+        searchInput.value = "";
+        searchInput.placeholder = "Orten hittades inte";
+      }
+      else {
+        searchInput.value = foundCity.city;
+        searchInput.placeholder = foundCity.city;
+      }
+      //Enable maxavstånd input
+      maxDistanceFilterInput.disabled = false;
+    }
   }
 
   filterAds();
@@ -84,37 +95,46 @@ filtersContainer.addEventListener("click", (event) => {
   const id = element.id;
 
   if (element.nodeName == "BUTTON" && id != "show-favorites-btn") {
-    if (
-      id == "technology-filter-reset-btn" ||
-      id == "max-distance-reset-btn" ||
-      id == "remote-filter-reset-btn"
-    ) {
-      element.parentElement.classList.remove("active");
-      element.previousElementSibling.value = "";
-    }
-    else if (id == "location-filter-reset-btn") {
-      element.parentElement.classList.remove("active");
-      element.previousElementSibling.value = "";
-      //Disable and reset maxavstånd input
-      maxDistanceFilterInput.disabled = true;
-      maxDistanceFilterInput.parentElement.classList.remove("active");
-      maxDistanceFilterInput.value = "";
-    }
-    else if (id == "show-inactive-reset-btn") {
-      element.parentElement.classList.remove("active");
-      element.previousElementSibling.checked = false;
-    }
-    else if (id == "reset-filter-btn") {
-      filtersContainer.querySelectorAll("select, input").forEach((input) => {
-        if (input.type === "checkbox") {
-          input.checked = false;
-        }
-        else {
-          input.value = "";
-        }
+    switch (id) {
+      case "technology-filter-reset-btn":
+      case "max-distance-reset-btn":
+      case "remote-filter-reset-btn":
+      case "location-filter-reset-btn":
+        element.parentElement.classList.remove("active");
+        element.previousElementSibling.value = "";
+        break;
+
+      case "search-reset-btn":
+        element.parentElement.classList.remove("active");
+        searchInput.value = "";
+        searchInput.placeholder = "";
+        foundCity = undefined;
+        //Disable and reset maxavstånd input
         maxDistanceFilterInput.disabled = true;
-        input.parentElement.classList.remove("active");
-      });
+        maxDistanceFilterInput.parentElement.classList.remove("active");
+        maxDistanceFilterInput.value = "";
+        break;
+
+      case "show-inactive-reset-btn":
+        element.parentElement.classList.remove("active");
+        element.previousElementSibling.checked = false;
+        break;
+
+      case "reset-filter-btn":
+        filtersContainer.querySelectorAll("select, input").forEach((input) => {
+          if (input.type === "checkbox") {
+            input.checked = false;
+          }
+          else {
+            input.value = "";
+          }
+          maxDistanceFilterInput.disabled = true;
+          input.parentElement.classList.remove("active");
+          searchInput.value = "";
+          searchInput.placeholder = "";
+          foundCity = undefined;
+        });
+        break;
     }
     filterAds();
   }
@@ -156,7 +176,7 @@ async function filterAds() {
   const selectedTechnology = technologyFilterInput.value;
   const selectedCity = locationFilterInput.value;
   const fromCoords = getCityCoordinates(internshipsData, selectedCity);
-  foundCity = await getLocationByCitySearch(searchInput.value);
+
 
 
   filteredAds = internshipsData;
@@ -167,12 +187,9 @@ async function filterAds() {
 
   filteredAds = filterByTechnology(filteredAds, selectedTechnology);
 
-  if (maxDistanceFilterInput.value === "") {
-    filteredAds = filterByCity(filteredAds, selectedCity);
-  }
-  else {
-    filteredAds = filterByMaxDistance(filteredAds, foundCity);
-  }
+  filteredAds = filterByCity(filteredAds, selectedCity);
+
+  filteredAds = filterByMaxDistance(filteredAds, foundCity);
 
   filteredAds = filterByRemote(filteredAds, remoteFilterInput.value);
 

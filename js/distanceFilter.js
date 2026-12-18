@@ -9,7 +9,8 @@ export function distanceInKm(from, to) {
 }
 
 export function filterByMaxDistance(ads, fromCoords) {
-  const maxKm = Number(document.querySelector("#max-distance-input")?.value);
+  let maxKm = Number(document.querySelector("#max-distance-input")?.value);
+  maxKm = maxKm == 0 ? 1 : maxKm;
   if (!maxKm || !fromCoords) return ads;
   return ads.filter(ad => ad.remote || (ad.location && distanceInKm(fromCoords, ad.location) <= maxKm));
 }
