@@ -1,7 +1,14 @@
-.filters-container {
+.filters-container {}
+
+.search,
+.filters {
   width: fit-content;
   max-width: 1500px;
   margin: 0 auto;
+  margin-bottom: 10px;
+}
+
+.filters {
   margin-bottom: 30px;
 }
 
@@ -66,18 +73,19 @@
 }
 
 .filter-buttons-container {
-  margin-top: 5px;
-  text-align: end;
+  display: inline-flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px;
+  /*text-align: end;*/
 }
 
 .filter-count {
-  display: inline-block;
   margin: 5px;
   color: #757575;
 }
 
 .filter-buttons {
-  display: inline-block;
   height: 35px;
   width: fit-content;
   border: 1px solid gray;
