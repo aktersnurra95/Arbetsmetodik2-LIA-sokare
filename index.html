@@ -14,17 +14,26 @@
   <div class="filters-container">
 
     <div class="filter">
-      <label for="location-filter-input">Ort:</label>
-      <select id="location-filter-input">
-        <option value="">Alla</option>
-      </select>
-      <button type="button" id="location-filter-reset-btn" title="Återställ ort">✕</button>
+      <label for="search-input" title="">Sök efter ort:</label>
+      <input type="text" id="search-input" />
+      <button type="button" id="search-reset-btn" title="Återställ">✕</button>
     </div>
 
     <div class="filter">
       <label for="max-distance-input">Maxavstånd från ort (km):</label>
       <input type="number" id="max-distance-input" min="10" step="10" placeholder="0" title="Välj ort först" disabled />
       <button type="button" id="max-distance-reset-btn" title="Återställ maxavstånd">✕</button>
+    </div>
+
+  </div>
+  <div class="filters-container">
+
+    <div class="filter">
+      <label for="location-filter-input">Ort:</label>
+      <select id="location-filter-input">
+        <option value="">Alla</option>
+      </select>
+      <button type="button" id="location-filter-reset-btn" title="Återställ ort">✕</button>
     </div>
 
     <div class="filter">

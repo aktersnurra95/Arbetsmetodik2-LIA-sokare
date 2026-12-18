@@ -18,6 +18,7 @@ import {
   filterByCity,
 } from "./cityFilter.js";
 import { filterByRemote } from "./remoteFilter.js";
+import { getLocationByCitySearch } from "./citySearch.js";
 
 //Get our containers from DOM
 const filtersContainer = document.querySelector(".filters-container");
@@ -31,11 +32,12 @@ const remoteFilterInput = document.querySelector("#remote-filter-input");
 const maxDistanceFilterInput = document.querySelector("#max-distance-input");
 const maxDistanceFilterResetButton = document.querySelector("#max-distance-reset-btn");
 const showInactiveInput = document.querySelector("#show-inactive-input");
-const applyFilterButton = document.querySelector("#apply-filter-btn");
+const searchInput = document.querySelector("#search-input");
 
 //Store values so we dont have to run functions on every filter run
 //Store whether you are in the favorites view or not
 let favoritesView = false;
+let foundCity;
 
 //Fetch ads data from file/url and display errors in ads-container
 const internshipsData = await fetchData("./data/internships.json", adsContainer);
@@ -150,10 +152,12 @@ adsContainer.addEventListener("click", (event) => {
 
 //Functions below
 
-function filterAds() {
+async function filterAds() {
   const selectedTechnology = technologyFilterInput.value;
   const selectedCity = locationFilterInput.value;
   const fromCoords = getCityCoordinates(internshipsData, selectedCity);
+  foundCity = await getLocationByCitySearch(searchInput.value);
+
 
   filteredAds = internshipsData;
 
@@ -167,7 +171,7 @@ function filterAds() {
     filteredAds = filterByCity(filteredAds, selectedCity);
   }
   else {
-    filteredAds = filterByMaxDistance(filteredAds, fromCoords);
+    filteredAds = filterByMaxDistance(filteredAds, foundCity);
   }
 
   filteredAds = filterByRemote(filteredAds, remoteFilterInput.value);
