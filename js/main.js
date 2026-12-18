@@ -1,4 +1,8 @@
 import {
+  getCustomInternships,
+  removeCustomInternship
+} from "./internshipStorage.js";
+import {
   addFavorite,
   removeFavorite,
   isFavorite,
@@ -40,7 +44,11 @@ let favoritesView = false;
 let foundCity;
 
 //Fetch ads data from file/url and display errors in ads-container
-const internshipsData = await fetchData("./data/internships.json", adsContainer);
+const originalAds = await fetchData("./data/internships.json", adsContainer);
+
+const customAds = getCustomInternships();
+
+const internshipsData = [...customAds, ...originalAds];
 
 generateTechnologiesOptions(internshipsData, technologyFilterInput);
 
@@ -62,6 +70,13 @@ let filteredAds = filterActiveAds(internshipsData);
 //Print ads to DOM intially
 printAds(filteredAds, adsContainer);
 printFilteredCount(filteredAds, filterCount);
+
+// Update the ad list when a custom internship is added
+window.addEventListener("custom-internship-added", (event) => {
+  internshipsData.unshift(event.detail);
+
+  filterAds();
+});
 
 //Eventlisteners
 //Add filterAds() to all buttons/eventlisteners to update results on change
@@ -151,6 +166,29 @@ filtersContainer.addEventListener("click", (event) => {
       favoritesView = false;
     }
   }
+});
+// Remove a custom internship
+adsContainer.addEventListener("click", (event) => {
+  const button = event.target.closest(".delete-custom-btn");
+
+  if (!button) return;
+
+  const id = Number(button.dataset.id);
+
+  // Only allow removing custom internships
+  if (!getCustomInternships().some(ad => ad.id === id)) return;
+
+  if (!window.confirm("Vill du ta bort den här annonsen?")) return;
+
+  removeCustomInternship(id);
+
+  const index = internshipsData.findIndex(ad => ad.id === id);
+
+  if (index !== -1) {
+    internshipsData.splice(index, 1);
+  }
+
+  filterAds();
 });
 
 adsContainer.addEventListener("click", (event) => {
