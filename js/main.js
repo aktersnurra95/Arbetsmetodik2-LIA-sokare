@@ -180,55 +180,6 @@ filtersContainer.addEventListener("change", async (event) => {
   filterAds();
 });
 
-//saves filters to localstorage
-function saveFilters() {
-  const filters = {
-    technologies: selectedTechnologies,
-    city: locationFilterInput.value,
-    remote: remoteFilterInput.value,
-    maxDistance: maxDistanceFilterInput.value,
-    search: searchInput.value,
-    foundCity: foundCity,
-    showInactive: showInactiveInput.checked
-  };
-
-  localStorage.setItem("savedfilters", JSON.stringify(filters));
-}
-
-//loads filters from localstorage
-function loadFilters() {
-  const savedfilters = localStorage.getItem("savedfilters");
-  if (!savedfilters) return;
-
-  const filters = JSON.parse(savedfilters);
-
-  selectedTechnologies.length = 0;
-  selectedTechnologies.push(...(filters.technologies || []));
-
-  locationFilterInput.value = filters.city || "";
-  remoteFilterInput.value = filters.remote || "";
-  maxDistanceFilterInput.value = filters.maxDistance || "";
-  searchInput.value = filters.search || "";
-
-  foundCity = filters.foundCity || undefined;
-
-  maxDistanceFilterInput.disabled = !foundCity;
-
-  showInactiveInput.checked = filters.showInactive || false;
-
-  updateTechnologySelection();
-
-  filtersContainer.querySelectorAll(".filter").forEach((filter) => {
-    const input = filter.querySelector("select, input");
-    if (!input) return;
-
-    filter.classList.toggle(
-      "active",
-      input.type === "checkbox" ? input.checked : input.value !== ""
-    );
-  });
-}
-
 //Global listener for clicks on filters, check for ID of button and do something
 filtersContainer.addEventListener("click", (event) => {
   const element = event.target;
@@ -396,4 +347,53 @@ function updateTechnologySelection() {
   technologyDropdownButton
     .closest(".filter")
     .classList.toggle("active", selectedTechnologies.length > 0);
+}
+
+//saves filters to localstorage
+function saveFilters() {
+  const filters = {
+    technologies: selectedTechnologies,
+    city: locationFilterInput.value,
+    remote: remoteFilterInput.value,
+    maxDistance: maxDistanceFilterInput.value,
+    search: searchInput.value,
+    foundCity: foundCity,
+    showInactive: showInactiveInput.checked
+  };
+
+  localStorage.setItem("savedfilters", JSON.stringify(filters));
+}
+
+//loads filters from localstorage
+function loadFilters() {
+  const savedfilters = localStorage.getItem("savedfilters");
+  if (!savedfilters) return;
+
+  const filters = JSON.parse(savedfilters);
+
+  selectedTechnologies.length = 0;
+  selectedTechnologies.push(...(filters.technologies || []));
+
+  locationFilterInput.value = filters.city || "";
+  remoteFilterInput.value = filters.remote || "";
+  maxDistanceFilterInput.value = filters.maxDistance || "";
+  searchInput.value = filters.search || "";
+
+  foundCity = filters.foundCity || undefined;
+
+  maxDistanceFilterInput.disabled = !foundCity;
+
+  showInactiveInput.checked = filters.showInactive || false;
+
+  updateTechnologySelection();
+
+  filtersContainer.querySelectorAll(".filter").forEach((filter) => {
+    const input = filter.querySelector("select, input");
+    if (!input) return;
+
+    filter.classList.toggle(
+      "active",
+      input.type === "checkbox" ? input.checked : input.value !== ""
+    );
+  });
 }
