@@ -1,7 +1,7 @@
 /* Form for adding a new internship listing */
 
 .add-internship {
-  max-width: 900px;
+  max-width: 650px;
   margin: 24px auto;
   padding: 10px;
   background-color: #ffffff;
@@ -33,7 +33,7 @@
 #add-internship-form input {
   width: 100%;
   box-sizing: border-box;
-  padding: 12px;
+  padding: 8px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   font: inherit;
@@ -123,6 +123,7 @@
 /* Delete custom internship button */
 
 .delete-custom-btn {
+  margin-bottom: 15px;
   background-color: #fff1f2;
   color: #be123c;
   border: 1px solid #fecdd3;
@@ -131,7 +132,6 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  margin-bottom: 19px;
   transition: background-color 0.2s ease;
 }
 
@@ -143,4 +143,16 @@
 .delete-custom-btn:focus-visible {
   outline: 2px solid #be123c;
   outline-offset: 3px;
+}
+
+@media (min-width: 568px) {
+  .ads-container article.custom-ad p:last-of-type {
+    margin-right: 125px;
+  }
+
+  .delete-custom-btn {
+    position: absolute;
+    bottom: 0px;
+    right: 15px;
+  }
 }

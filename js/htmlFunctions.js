@@ -11,7 +11,7 @@ export function printAds(adsArray, adsElement) {
   else {
     let html = adsArray.map(({ id, title, company, city, location, remote, technologies, description, weeks, startDate, applicationDeadline, postedDate, contact }) => {
       return `
-    <article class="internship-card">
+    <article class="internship-card${customIds.has(id) ? ' custom-ad' : ''}">
       ${customIds.has(id) ? '<span class="custom-badge">Egen annons</span>' : ""}
       <h2>${title}</h2>
       <p><strong>${company}</strong> — ${city}${remote ? " (Distans)" : ""}</p>
@@ -27,7 +27,7 @@ ${startDate || weeks > 0
         ${weeks > 0 ? `<strong>Längd:</strong> ${weeks} veckor` : ""}
        </p>`
           : ""
-}
+        }
       <p><strong>Sista ansökningsdag:</strong> ${applicationDeadline}</p>
       <p><strong>Kontakt:</strong> ${contact.name} (<a href="mailto:${contact.email}">${contact.email}</a>)</p>
       ${createFavoriteButton(id)}

@@ -22,14 +22,16 @@
   article h2 {
     margin-top: 0;
     margin-bottom: 16px;
+    margin-right: 24px;
     color: #111827;
     float: left;
+    overflow-wrap: anywhere;
   }
 
   .favorite-btn {
     position: absolute;
-    right: 0;
-    top: 0;
+    right: 4px;
+    top: 4px;
     margin: 5px;
     /*float: right;*/
     appearance: none;
@@ -37,7 +39,7 @@
     background-color: transparent;
     cursor: pointer;
     text-align: center;
-
+    padding-top: 6px;
     font-size: 1.5em;
   }
 
@@ -49,6 +51,7 @@
 
   article a {
     color: #6889be;
+    overflow-wrap: anywhere;
   }
 
   .no-results {
