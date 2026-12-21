@@ -56,16 +56,16 @@ let foundCity;
 const selectedTechnologies = [];
 
 //Fetch ads data from file/url and display errors in ads-container
-const originalAds = await fetchData("./data/internships.json", adsContainer);
+const fetchedAds = await fetchData("./data/internships.json", adsContainer);
 
 const customAds = getCustomInternships();
 
-const internshipsData = [...customAds, ...originalAds];
+const internshipsAds = [...customAds, ...fetchedAds];
 
-generateTechnologiesOptions(internshipsData, technologyFilterInput);
+generateTechnologiesOptions(internshipsAds, technologyFilterInput);
 
 //TODO: Move into city filter (optional)
-const cities = getUniqueCities(internshipsData);
+const cities = getUniqueCities(internshipsAds);
 cities.forEach((city) => {
   const option = document.createElement("option");
 
@@ -77,7 +77,7 @@ cities.forEach((city) => {
 
 //Assign filtered data to the following array.
 //It gets rendered by the printAds function
-let filteredAds = filterActiveAds(internshipsData);
+let filteredAds = filterActiveAds(internshipsAds);
 
 //Print ads to DOM intially
 printAds(filteredAds, adsContainer);
@@ -89,7 +89,7 @@ filterAds();
 
 // Update the ad list when a custom internship is added
 window.addEventListener("custom-internship-added", (event) => {
-  internshipsData.unshift(event.detail);
+  internshipsAds.unshift(event.detail);
 
   filterAds();
 });
@@ -181,7 +181,7 @@ filtersContainer.addEventListener("change", async (event) => {
 });
 
 //saves filters to localstorage
- function saveFilters() {
+function saveFilters() {
   const filters = {
     technologies: selectedTechnologies,
     city: locationFilterInput.value,
@@ -196,7 +196,7 @@ filtersContainer.addEventListener("change", async (event) => {
 }
 
 //loads filters from localstorage
- function loadFilters() {
+function loadFilters() {
   const savedfilters = localStorage.getItem("savedfilters");
   if (!savedfilters) return;
 
@@ -292,7 +292,7 @@ filtersContainer.addEventListener("click", (event) => {
     filterAds();
   } else if (id == "show-favorites-btn") {
     if (!favoritesView) {
-      const favoriteAds = getFavoriteAds(internshipsData);
+      const favoriteAds = getFavoriteAds(internshipsAds);
       printAds(favoriteAds, adsContainer);
       printFilteredCount(favoriteAds, filterCount);
       favoritesView = true;
@@ -318,10 +318,10 @@ adsContainer.addEventListener("click", (event) => {
 
   removeCustomInternship(id);
 
-  const index = internshipsData.findIndex((ad) => ad.id === id);
+  const index = internshipsAds.findIndex((ad) => ad.id === id);
 
   if (index !== -1) {
-    internshipsData.splice(index, 1);
+    internshipsAds.splice(index, 1);
   }
 
   filterAds();
@@ -341,18 +341,18 @@ adsContainer.addEventListener("click", (event) => {
   }
 
   printAds(
-    !favoritesView ? filteredAds : getFavoriteAds(internshipsData),
+    !favoritesView ? filteredAds : getFavoriteAds(internshipsAds),
     adsContainer,
   );
 });
 
 //Functions below
 
-async function filterAds() {
+function filterAds() {
   const selectedCity = locationFilterInput.value;
-  const fromCoords = getCityCoordinates(internshipsData, selectedCity);
+  const fromCoords = getCityCoordinates(internshipsAds, selectedCity);
 
-  filteredAds = internshipsData;
+  filteredAds = internshipsAds;
 
   if (!showInactiveInput.checked) {
     filteredAds = filterActiveAds(filteredAds);
