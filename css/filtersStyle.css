@@ -1,0 +1,246 @@
+.filters-container {
+  min-width: 333px;
+}
+
+.search,
+.filters {
+  width: fit-content;
+  max-width: 1500px;
+  margin: 0 auto;
+  margin-bottom: 10px;
+}
+
+.filters {
+  margin-bottom: 30px;
+}
+
+.filter {
+  display: inline-block;
+  height: 35px;
+  width: fit-content;
+  border: 1px solid gray;
+  border-radius: 5px;
+  padding: 5px;
+  padding-left: 8px;
+  margin-bottom: 5px;
+  color: #374151;
+  background-color: white;
+
+  &.active {
+    background-color: white;
+    box-shadow: 0px 2px #0075FF inset;
+  }
+
+  &>* {
+    vertical-align: middle;
+  }
+
+  &:has(input:disabled) {
+    color: #757575;
+
+    button {
+      color: #757575;
+    }
+  }
+
+  label {
+    user-select: none;
+  }
+
+  input,
+  select {
+    background-color: transparent;
+    border: 1px solid gray;
+    border-radius: 3px;
+    padding: 2px;
+
+    outline-color: gray;
+
+    &:focus {
+      border: 2px solid #0075FF inset;
+    }
+  }
+
+  select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23000000' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    background-size: 9px 6px;
+  }
+
+  button {
+    appearance: none;
+    border: none;
+    background-color: inherit;
+    margin-left: -2px;
+    cursor: pointer;
+
+    &:hover {
+      color: gray;
+    }
+  }
+
+  #max-distance-input {
+    field-sizing: content;
+    min-width: 7ch;
+  }
+}
+
+.filter-buttons-container {
+  display: inline-flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px;
+  /*text-align: end;*/
+}
+
+.filter-count {
+  margin: 5px;
+  color: #757575;
+}
+
+.filter-buttons {
+  height: 35px;
+  width: fit-content;
+  border: 1px solid gray;
+  border-radius: 5px;
+  padding: 5px;
+  padding-left: 8px;
+  margin-bottom: 5px;
+  color: #374151;
+  background-color: white;
+
+  button {
+    appearance: none;
+    border: none;
+    background-color: inherit;
+    margin-left: -6px;
+    height: 24px;
+    padding-top: 0;
+    padding-left: 8px;
+    cursor: pointer;
+
+    &:hover {
+      color: gray;
+    }
+  }
+}
+
+/* Technology & city dropdowns */
+.technology-dropdown,
+.city-dropdown {
+  display: inline-block;
+  position: relative;
+}
+
+#technology-dropdown-btn,
+#location-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background-color: transparent;
+  border: 1px solid gray;
+  border-radius: 3px;
+  padding: 2px 6px 2px 4px;
+  min-width: 150px;
+  margin-left: 0;
+  text-align: center;
+  outline-color: gray;
+  cursor: pointer;
+
+  .dropdown-arrow {
+    width: 9px;
+    height: 6px;
+    display: inline-block;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23000000' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 9px 6px;
+  }
+
+  &:hover {
+    color: black;
+  }
+
+  &:active,
+  &:focus,
+  &[aria-expanded="true"] {
+    outline: 1px solid gray;
+    outline-offset: 0;
+  }
+}
+
+#technology-filter-input,
+#location-filter-input {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 100;
+  background-color: white;
+  border: 1px solid gray;
+  border-radius: 5px;
+  padding: 8px;
+  min-width: 220px;
+  max-height: 280px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+#location-filter-input {
+  min-width: 195px;
+}
+
+.technology-option,
+.city-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.technology-option:hover,
+.city-option:hover {
+  background-color: #f0f3f8;
+}
+
+.technology-option input,
+.city-option input {
+  cursor: pointer;
+}
+
+/* Selected technology & city tags */
+#selected-technologies,
+#selected-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+#selected-technologies:empty,
+#selected-cities:empty {
+  display: none;
+}
+
+.technology-tag,
+.city-tag {
+  background-color: #e8f2ff;
+  color: #374151;
+  border: 1px solid #b3d5ff;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.technology-tag:hover,
+.city-tag:hover {
+  background-color: #cce4ff;
+}

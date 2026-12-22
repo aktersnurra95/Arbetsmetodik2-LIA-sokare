@@ -1,0 +1,9 @@
+export function filterActiveAds(ads) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return ads.filter(ad => {
+    const deadline = new Date(ad.applicationDeadline + "T00:00:00");
+
+    return deadline >= today;
+  });
+}
