@@ -169,7 +169,6 @@
   &:active,
   &:focus,
   &[aria-expanded="true"] {
-    color: black;
     outline: 1px solid gray;
     outline-offset: 0;
   }
