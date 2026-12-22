@@ -57,11 +57,16 @@
     }
   }
 
+  select {
+    cursor: pointer;
+  }
+
   button {
     appearance: none;
     border: none;
     background-color: inherit;
     margin-left: -2px;
+    cursor: pointer;
 
     &:hover {
       color: gray;
@@ -80,6 +85,11 @@
   width: 100%;
   margin-top: 10px;
   /*text-align: end;*/
+}
+
+.view-buttons {
+  display: flex;
+  gap: 8px;
 }
 
 .filter-count {
@@ -106,6 +116,7 @@
     height: 24px;
     padding-top: 0;
     padding-left: 8px;
+    cursor: pointer;
 
     &:hover {
       color: gray;

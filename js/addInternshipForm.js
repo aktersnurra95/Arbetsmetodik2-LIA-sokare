@@ -1,6 +1,6 @@
 export function createInternshipForm() {
   return `
-        <details class="add-internship">
+        <details class="add-internship" hidden>
             <summary> Lägg till egen LIA-annons</summary>
 
             <form id="add-internship-form">

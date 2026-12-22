@@ -50,17 +50,14 @@ const technologyDropdownButton = document.querySelector(
 );
 
 //Store values so we dont have to run functions on every filter run
-//Store whether you are in the favorites view or not
+//Store whether you are in the favorites view or custom ads view
 let favoritesView = false;
+let customView = false;
 let foundCity;
 const selectedTechnologies = [];
 
 //Fetch ads data from file/url and display errors in ads-container
-const fetchedAds = await fetchData("./data/internships.json", adsContainer);
-
-const customAds = getCustomInternships();
-
-const internshipsAds = [...customAds, ...fetchedAds];
+const internshipsAds = await fetchData("./data/internships.json", adsContainer);
 
 generateTechnologiesOptions(internshipsAds, technologyFilterInput);
 
@@ -88,10 +85,12 @@ loadFilters();
 filterAds();
 
 // Update the ad list when a custom internship is added
-window.addEventListener("custom-internship-added", (event) => {
-  internshipsAds.unshift(event.detail);
-
-  filterAds();
+window.addEventListener("custom-internship-added", () => {
+  if (customView) {
+    const customAds = getCustomInternships();
+    printAds(customAds, adsContainer);
+    printFilteredCount(customAds, filterCount);
+  }
 });
 
 //Eventlisteners
@@ -192,7 +191,11 @@ filtersContainer.addEventListener("click", (event) => {
     return;
   }
 
-  if (element.nodeName == "BUTTON" && id != "show-favorites-btn") {
+  if (
+    element.nodeName == "BUTTON" &&
+    id != "show-favorites-btn" &&
+    id != "show-custom-btn"
+  ) {
     switch (id) {
       case "technology-filter-reset-btn":
         selectedTechnologies.length = 0;
@@ -243,14 +246,33 @@ filtersContainer.addEventListener("click", (event) => {
     filterAds();
   } else if (id == "show-favorites-btn") {
     if (!favoritesView) {
-      const favoriteAds = getFavoriteAds(internshipsAds);
+      const favoriteAds = getFavoriteAds([
+        ...getCustomInternships(),
+        ...internshipsAds,
+      ]);
       printAds(favoriteAds, adsContainer);
       printFilteredCount(favoriteAds, filterCount);
       favoritesView = true;
+      customView = false;
+      updateAddInternshipVisibility();
     } else {
       printAds(filteredAds, adsContainer);
       printFilteredCount(filteredAds, filterCount);
       favoritesView = false;
+    }
+  } else if (id == "show-custom-btn") {
+    if (!customView) {
+      const customAds = getCustomInternships();
+      printAds(customAds, adsContainer);
+      printFilteredCount(customAds, filterCount);
+      customView = true;
+      favoritesView = false;
+      updateAddInternshipVisibility();
+    } else {
+      printAds(filteredAds, adsContainer);
+      printFilteredCount(filteredAds, filterCount);
+      customView = false;
+      updateAddInternshipVisibility();
     }
   }
 });
@@ -269,13 +291,20 @@ adsContainer.addEventListener("click", (event) => {
 
   removeCustomInternship(id);
 
-  const index = internshipsAds.findIndex((ad) => ad.id === id);
-
-  if (index !== -1) {
-    internshipsAds.splice(index, 1);
+  if (customView) {
+    const customAds = getCustomInternships();
+    printAds(customAds, adsContainer);
+    printFilteredCount(customAds, filterCount);
+  } else if (favoritesView) {
+    const favoriteAds = getFavoriteAds([
+      ...getCustomInternships(),
+      ...internshipsAds,
+    ]);
+    printAds(favoriteAds, adsContainer);
+    printFilteredCount(favoriteAds, filterCount);
+  } else {
+    filterAds();
   }
-
-  filterAds();
 });
 
 adsContainer.addEventListener("click", (event) => {
@@ -291,10 +320,13 @@ adsContainer.addEventListener("click", (event) => {
     addFavorite(id);
   }
 
-  printAds(
-    !favoritesView ? filteredAds : getFavoriteAds(internshipsAds),
-    adsContainer,
-  );
+  const adsToPrint = customView
+    ? getCustomInternships()
+    : favoritesView
+      ? getFavoriteAds([...getCustomInternships(), ...internshipsAds])
+      : filteredAds;
+
+  printAds(adsToPrint, adsContainer);
 });
 
 //Functions below
@@ -321,8 +353,17 @@ function filterAds() {
   printFilteredCount(filteredAds, filterCount);
 
   favoritesView = false;
+  customView = false;
+  updateAddInternshipVisibility();
 
   saveFilters();
+}
+
+function updateAddInternshipVisibility() {
+  const addInternshipElement = document.querySelector(".add-internship");
+  if (addInternshipElement) {
+    addInternshipElement.hidden = !customView;
+  }
 }
 
 function updateTechnologySelection() {
