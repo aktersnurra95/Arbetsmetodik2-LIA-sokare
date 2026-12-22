@@ -311,7 +311,7 @@ filtersContainer.addEventListener("click", (event) => {
   }
 });
 // Remove a custom internship
-adsContainer.addEventListener("click", (event) => {
+adsContainer.addEventListener("click", async (event) => {
   const button = event.target.closest(".delete-custom-btn");
 
   if (!button) return;
@@ -321,7 +321,9 @@ adsContainer.addEventListener("click", (event) => {
   // Only allow removing custom internships
   if (!getCustomInternships().some((ad) => ad.id === id)) return;
 
-  if (!window.confirm("Vill du ta bort den här annonsen?")) return;
+  const confirmed = await showDeleteConfirmation();
+
+  if (!confirmed) return;
 
   removeCustomInternship(id);
 
@@ -478,5 +480,42 @@ function loadFilters() {
       "active",
       input.type === "checkbox" ? input.checked : input.value !== ""
     );
+  });
+}
+function showDeleteConfirmation() {
+  return new Promise((resolve) => {
+    const overlay = document.createElement("div");
+    overlay.className = "delete-modal-overlay";
+
+    overlay.innerHTML = `
+      <div class="delete-modal" role="dialog" aria-modal="true"
+           aria-labelledby="delete-modal-title">
+        <h3 id="delete-modal-title">Ta bort annons?</h3>
+        <p>Är du säker på att du vill ta bort den här annonsen?
+        Det går inte att ångra.</p>
+
+        <div class="delete-modal-buttons">
+          <button type="button" class="delete-cancel-btn">Avbryt</button>
+          <button type="button" class="delete-confirm-btn">Ja, ta bort</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const cancelButton = overlay.querySelector(".delete-cancel-btn");
+    const confirmButton = overlay.querySelector(".delete-confirm-btn");
+
+    function closeModal(confirmed) {
+      overlay.remove();
+      resolve(confirmed);
+    }
+
+    cancelButton.addEventListener("click", () => closeModal(false));
+    confirmButton.addEventListener("click", () => closeModal(true));
+
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) closeModal(false);
+    });
   });
 }
