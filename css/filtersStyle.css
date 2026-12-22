@@ -1,4 +1,6 @@
-.filters-container {}
+.filters-container {
+  min-width: 333px;
+}
 
 .search,
 .filters {
