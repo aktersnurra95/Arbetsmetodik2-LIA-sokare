@@ -18,9 +18,9 @@ import {
 } from "./technologyFilter.js";
 import { filterByMaxDistance } from "./distanceFilter.js";
 import {
-  getUniqueCities,
-  getCityCoordinates,
+  generateCityOptions,
   filterByCity,
+  renderSelectedCities,
 } from "./cityFilter.js";
 import { filterByRemote } from "./remoteFilter.js";
 import { getLocationByCitySearch } from "./citySearch.js";
@@ -48,12 +48,15 @@ const selectedTechnologiesContainer = document.querySelector(
 const technologyDropdownButton = document.querySelector(
   "#technology-dropdown-btn",
 );
+const selectedCitiesContainer = document.querySelector("#selected-cities");
+const locationDropdownButton = document.querySelector("#location-dropdown-btn");
 
 //Store values so we dont have to run functions on every filter run
 //Store whether you are in the favorites view or not
 let favoritesView = false;
 let foundCity;
 const selectedTechnologies = [];
+const selectedCities = [];
 
 //Fetch ads data from file/url and display errors in ads-container
 const fetchedAds = await fetchData("./data/internships.json", adsContainer);
@@ -63,17 +66,7 @@ const customAds = getCustomInternships();
 const internshipsAds = [...customAds, ...fetchedAds];
 
 generateTechnologiesOptions(internshipsAds, technologyFilterInput);
-
-//TODO: Move into city filter (optional)
-const cities = getUniqueCities(internshipsAds);
-cities.forEach((city) => {
-  const option = document.createElement("option");
-
-  option.textContent = city;
-  option.value = city;
-
-  locationFilterInput.appendChild(option);
-});
+generateCityOptions(internshipsAds, locationFilterInput);
 
 //Assign filtered data to the following array.
 //It gets rendered by the printAds function
@@ -104,21 +97,42 @@ technologyDropdownButton.addEventListener("click", () => {
   );
 });
 
+locationDropdownButton.addEventListener("click", () => {
+  locationFilterInput.hidden = !locationFilterInput.hidden;
+
+  locationDropdownButton.setAttribute(
+    "aria-expanded",
+    String(!locationFilterInput.hidden),
+  );
+});
+
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".technology-dropdown")) {
     technologyFilterInput.hidden = true;
 
     technologyDropdownButton.setAttribute("aria-expanded", "false");
   }
+
+  if (!event.target.closest(".city-dropdown")) {
+    locationFilterInput.hidden = true;
+
+    locationDropdownButton.setAttribute("aria-expanded", "false");
+  }
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !technologyFilterInput.hidden) {
-    technologyFilterInput.hidden = true;
+  if (event.key === "Escape") {
+    if (!technologyFilterInput.hidden) {
+      technologyFilterInput.hidden = true;
+      technologyDropdownButton.setAttribute("aria-expanded", "false");
+      technologyDropdownButton.focus();
+    }
 
-    technologyDropdownButton.setAttribute("aria-expanded", "false");
-
-    technologyDropdownButton.focus();
+    if (!locationFilterInput.hidden) {
+      locationFilterInput.hidden = true;
+      locationDropdownButton.setAttribute("aria-expanded", "false");
+      locationDropdownButton.focus();
+    }
   }
 });
 
@@ -135,6 +149,22 @@ selectedTechnologiesContainer.addEventListener("click", (event) => {
   }
 
   updateTechnologySelection();
+  filterAds();
+});
+
+selectedCitiesContainer.addEventListener("click", (event) => {
+  const tag = event.target.closest(".city-tag");
+
+  if (!tag) return;
+
+  const city = tag.dataset.city;
+  const index = selectedCities.indexOf(city);
+
+  if (index !== -1) {
+    selectedCities.splice(index, 1);
+  }
+
+  updateCitySelection();
   filterAds();
 });
 
@@ -162,6 +192,24 @@ filtersContainer.addEventListener("change", async (event) => {
     updateTechnologySelection();
   }
 
+  if (locationFilterInput.contains(event.target)) {
+    const city = event.target.value;
+
+    if (event.target.checked) {
+      if (!selectedCities.includes(city)) {
+        selectedCities.push(city);
+      }
+    } else {
+      const index = selectedCities.indexOf(city);
+
+      if (index !== -1) {
+        selectedCities.splice(index, 1);
+      }
+    }
+
+    updateCitySelection();
+  }
+
   if (event.target.id == "search-input") {
     if (searchInput.value != "") {
       foundCity = await getLocationByCitySearch(searchInput.value);
@@ -187,7 +235,9 @@ filtersContainer.addEventListener("click", (event) => {
 
   if (
     id === "technology-dropdown-btn" ||
-    element.closest("#selected-technologies")
+    id === "location-dropdown-btn" ||
+    element.closest("#selected-technologies") ||
+    element.closest("#selected-cities")
   ) {
     return;
   }
@@ -199,9 +249,13 @@ filtersContainer.addEventListener("click", (event) => {
         updateTechnologySelection();
         break;
 
+      case "location-filter-reset-btn":
+        selectedCities.length = 0;
+        updateCitySelection();
+        break;
+
       case "max-distance-reset-btn":
       case "remote-filter-reset-btn":
-      case "location-filter-reset-btn":
         element.parentElement.classList.remove("active");
         element.previousElementSibling.value = "";
         break;
@@ -225,6 +279,8 @@ filtersContainer.addEventListener("click", (event) => {
       case "reset-filter-btn":
         selectedTechnologies.length = 0;
         updateTechnologySelection();
+        selectedCities.length = 0;
+        updateCitySelection();
 
         filtersContainer.querySelectorAll("select, input").forEach((input) => {
           if (input.type === "checkbox") {
@@ -300,9 +356,6 @@ adsContainer.addEventListener("click", (event) => {
 //Functions below
 
 function filterAds() {
-  const selectedCity = locationFilterInput.value;
-  const fromCoords = getCityCoordinates(internshipsAds, selectedCity);
-
   filteredAds = internshipsAds;
 
   if (!showInactiveInput.checked) {
@@ -311,7 +364,7 @@ function filterAds() {
 
   filteredAds = filterByTechnology(filteredAds, selectedTechnologies);
 
-  filteredAds = filterByCity(filteredAds, selectedCity);
+  filteredAds = filterByCity(filteredAds, selectedCities);
 
   filteredAds = filterByMaxDistance(filteredAds, foundCity);
 
@@ -349,11 +402,32 @@ function updateTechnologySelection() {
     .classList.toggle("active", selectedTechnologies.length > 0);
 }
 
+function updateCitySelection() {
+  locationFilterInput
+    .querySelectorAll('input[type="checkbox"]')
+    .forEach((checkbox) => {
+      checkbox.checked = selectedCities.includes(checkbox.value);
+    });
+
+  renderSelectedCities(selectedCities, selectedCitiesContainer);
+
+  locationDropdownButton.querySelector(".location-dropdown-text").textContent =
+    selectedCities.length === 0
+      ? "Alla"
+      : selectedCities.length === 1
+        ? "1 vald ort"
+        : `${selectedCities.length} valda orter`;
+
+  locationDropdownButton
+    .closest(".filter")
+    .classList.toggle("active", selectedCities.length > 0);
+}
+
 //saves filters to localstorage
 function saveFilters() {
   const filters = {
     technologies: selectedTechnologies,
-    city: locationFilterInput.value,
+    cities: selectedCities,
     remote: remoteFilterInput.value,
     maxDistance: maxDistanceFilterInput.value,
     search: searchInput.value,
@@ -374,7 +448,15 @@ function loadFilters() {
   selectedTechnologies.length = 0;
   selectedTechnologies.push(...(filters.technologies || []));
 
-  locationFilterInput.value = filters.city || "";
+  selectedCities.length = 0;
+  selectedCities.push(
+    ...(Array.isArray(filters.cities)
+      ? filters.cities
+      : filters.city
+        ? [filters.city]
+        : []),
+  );
+
   remoteFilterInput.value = filters.remote || "";
   maxDistanceFilterInput.value = filters.maxDistance || "";
   searchInput.value = filters.search || "";
@@ -386,6 +468,7 @@ function loadFilters() {
   showInactiveInput.checked = filters.showInactive || false;
 
   updateTechnologySelection();
+  updateCitySelection();
 
   filtersContainer.querySelectorAll(".filter").forEach((filter) => {
     const input = filter.querySelector("select, input");

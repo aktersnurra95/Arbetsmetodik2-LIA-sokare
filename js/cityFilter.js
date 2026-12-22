@@ -16,12 +16,49 @@ export function getCityCoordinates(ads, selectedCity) {
   return getCity.location;
 }
 
-export function filterByCity(ads, selectedCity) {
-  if (selectedCity === "") {
+export function generateCityOptions(ads, locationFilterInput) {
+  const cities = getUniqueCities(ads);
+
+  locationFilterInput.innerHTML = "";
+
+  cities.forEach((city) => {
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+
+    checkbox.type = "checkbox";
+    checkbox.value = city;
+
+    label.classList.add("city-option");
+
+    label.appendChild(checkbox);
+    label.appendChild(document.createTextNode(city));
+
+    locationFilterInput.appendChild(label);
+  });
+}
+
+export function filterByCity(ads, selectedCities) {
+  if (selectedCities.length === 0) {
     return ads;
   }
 
   return ads.filter((ad) => {
-    return ad.remote || ad.city === selectedCity;
+    return ad.remote || selectedCities.includes(ad.city);
+  });
+}
+
+export function renderSelectedCities(cities, container) {
+  container.innerHTML = "";
+
+  cities.forEach((city) => {
+    const tag = document.createElement("button");
+
+    tag.type = "button";
+    tag.classList.add("city-tag");
+    tag.textContent = `${city} ×`;
+    tag.title = `Ta bort ${city}`;
+    tag.dataset.city = city;
+
+    container.appendChild(tag);
   });
 }

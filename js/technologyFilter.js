@@ -49,6 +49,7 @@ export function renderSelectedTechnologies(technologies, container) {
     tag.type = "button";
     tag.classList.add("technology-tag");
     tag.textContent = `${technology} ×`;
+    tag.title = `Ta bort ${technology}`;
     tag.dataset.technology = technology;
 
     container.appendChild(tag);

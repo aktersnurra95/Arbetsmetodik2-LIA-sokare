@@ -43,6 +43,10 @@
     }
   }
 
+  label {
+    user-select: none;
+  }
+
   input,
   select {
     background-color: transparent;
@@ -125,13 +129,15 @@
   }
 }
 
-/* Technology dropdown */
-.technology-dropdown {
+/* Technology & city dropdowns */
+.technology-dropdown,
+.city-dropdown {
   display: inline-block;
   position: relative;
 }
 
-#technology-dropdown-btn {
+#technology-dropdown-btn,
+#location-dropdown-btn {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -169,7 +175,8 @@
   }
 }
 
-#technology-filter-input {
+#technology-filter-input,
+#location-filter-input {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
@@ -184,7 +191,12 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-.technology-option {
+#location-filter-input {
+  min-width: 195px;
+}
+
+.technology-option,
+.city-option {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -193,16 +205,19 @@
   cursor: pointer;
 }
 
-.technology-option:hover {
+.technology-option:hover,
+.city-option:hover {
   background-color: #f0f3f8;
 }
 
-.technology-option input {
+.technology-option input,
+.city-option input {
   cursor: pointer;
 }
 
-/* Selected technology tags */
-#selected-technologies {
+/* Selected technology & city tags */
+#selected-technologies,
+#selected-cities {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -210,11 +225,13 @@
   margin-bottom: 10px;
 }
 
-#selected-technologies:empty {
+#selected-technologies:empty,
+#selected-cities:empty {
   display: none;
 }
 
-.technology-tag {
+.technology-tag,
+.city-tag {
   background-color: #e8f2ff;
   color: #374151;
   border: 1px solid #b3d5ff;
@@ -224,6 +241,7 @@
   cursor: pointer;
 }
 
-.technology-tag:hover {
+.technology-tag:hover,
+.city-tag:hover {
   background-color: #cce4ff;
 }
