@@ -37,18 +37,19 @@ The application currently includes:
 The JavaScript code is divided into separate modules to
 keep the project organized and easier to maintain.
 
-## How to Run the Project
-
-1. Clone the repository from GitHub.
-2. Open the project folder in Visual Studio Code.
-3. Install the Live Server extension if needed.
-4. Right-click on `index.html`.
-5. Select "Open with Live Server".
-
-The application will open in your browser.
-
-The project needs to run through a local server because
-JavaScript uses fetch to load the JSON data.
+> [!IMPORTANT]
+> ## How to Run the Project
+>
+> 1. Clone the repository from GitHub.
+> 2. Open the project folder in Visual Studio Code.
+> 3. Install the Live Server extension if needed.
+> 4. Right-click on `index.html`.
+> 5. Select "Open with Live Server".
+>
+> The application will open in your browser.
+>
+> The project needs to run through a local server because
+> JavaScript uses fetch to load the JSON data.
 
 ## Data Structure
 
@@ -103,12 +104,19 @@ Once a feature is completed, a pull request is created
 and reviewed by another team member before being
 merged into the dev branch.
 
-## Known Limitations
+> [!NOTE]
+> ## Known Limitations
+> 
+> - Custom internship listings are stored locally in the
+>  browser and are not shared between devices or users.
+> - Clearing the browser's localStorage will remove
+>  all custom internship listings.
 
-- Custom internship listings are stored locally in the
-  browser and are not shared between devices or users.
-- Clearing the browser's localStorage will remove
-  all custom internship listings.
+## Possible improvements
+
+- Add a filter for LIA lengths
+- Add ability to add personal notes on LIA ads
+- Move custom ads into a separate tab or add a filter to hide custom ads
 
 ## Working Method
 
