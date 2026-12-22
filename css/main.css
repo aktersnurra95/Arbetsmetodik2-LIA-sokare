@@ -7,10 +7,17 @@
 }
 
 body {
-  background-color: #effafa;
+  background-color: #f5f7fa;
   margin: 0;
-  padding: 30px;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+main {
+  padding: 30px;
+
+  @media (max-width: 600px) {
+    padding: 15px;
+  }
 }
 
 .title {
@@ -19,6 +26,7 @@ body {
   color: #1f2937;
   margin-bottom: 40px;
 }
+
 /* Confirmation popup for deleting custom ads */
 
 .delete-modal-overlay {
@@ -99,44 +107,58 @@ body {
   outline: 3px solid #2563eb;
   outline-offset: 3px;
 }
+
 /* Header */
 
 .site-header {
-  background: linear-gradient(135deg, #17324d, #16a6a0);
-  color: white;
+  background: linear-gradient(135deg, #ffffff, #e0f7f5);
   text-align: center;
-  padding: 55px 20px;
+  padding: 36px 20px;
   border-radius: 0 0 30px 30px;
   box-shadow: 0 8px 25px rgba(23, 50, 77, 0.15);
   margin-bottom: 40px;
 }
 
-.site-header .title {
-  color: white;
-  font-size: 3rem;
-  margin: 0 0 12px;
-}
-
-.header-subtitle {
-  color: #e0f7f5;
-  font-size: 1.2rem;
+.site-header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
   margin: 0;
-  letter-spacing: 0.5px;
 }
 
-@media (max-width: 600px) {
+.header-logo {
+  height: 110px;
+  width: auto;
+  max-width: 100%;
+}
+
+.header-title-logo {
+  height: 95px;
+  width: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
   .site-header {
-    padding: 40px 15px;
+    padding: 28px 15px;
   }
 
-  .site-header .title {
-    font-size: 2.2rem;
+  .site-header-brand {
+    flex-direction: column;
+    gap: 16px;
   }
 
-  .header-subtitle {
-    font-size: 1rem;
+  .header-logo {
+    height: 85px;
+  }
+
+  .header-title-logo {
+    height: auto;
+    width: min(100%, 340px);
   }
 }
+
 /* Footer */
 
 .site-footer {

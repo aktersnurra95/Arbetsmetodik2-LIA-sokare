@@ -16,7 +16,7 @@ export function printAds(adsArray, adsElement) {
           <h2>${title}</h2>
           <p><strong>${company}</strong> — ${city}${remote ? " (Distans)" : ''}</p>
           <p>${description}</p>
-          ${technologies.length > 0 ? `<p><strong>Tekniker:</strong> ${technologies.join(", ")}</p>` : ''}
+          ${technologies.length > 0 ? `<p><span class="ad-technology-tag">${technologies.join('</span> <span class="ad-technology-tag">')}</span></p>` : ''}
           <p><strong>Startdatum:</strong> ${startDate} <strong>Längd:</strong> ${weeks} veckor</p>
           <p><strong>Sista ansökningsdag:</strong> ${applicationDeadline}</p>
           <p><strong>Kontakt:</strong> ${contact.name} (<a href="mailto:${contact.email}">${contact.email}</a>)</p>

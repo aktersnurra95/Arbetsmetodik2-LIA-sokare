@@ -60,6 +60,17 @@
   }
 }
 
+.ad-technology-tag {
+  background-color: #e8f2ff;
+  color: #374151;
+  border: 1px solid #b3d5ff;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  line-height: 35px;
+}
+
 /* Heart by paomedia
 Source: https://www.svgrepo.com/svg/362109/heart/
 License: PD — https://www.svgrepo.com/page/licensing/#PD
