@@ -58,7 +58,13 @@
   }
 
   select {
+    appearance: none;
     cursor: pointer;
+    padding-right: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23000000' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 6px center;
+    background-size: 9px 6px;
   }
 
   button {
@@ -126,12 +132,41 @@
 }
 
 #technology-dropdown-btn {
-  background-color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background-color: transparent;
   border: 1px solid gray;
   border-radius: 3px;
-  padding: 2px 8px;
+  padding: 2px 6px 2px 4px;
   min-width: 150px;
+  margin-left: 0;
+  text-align: center;
+  outline-color: gray;
   cursor: pointer;
+
+  .dropdown-arrow {
+    width: 9px;
+    height: 6px;
+    display: inline-block;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23000000' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 9px 6px;
+  }
+
+  &:hover {
+    color: black;
+  }
+
+  &:active,
+  &:focus,
+  &[aria-expanded="true"] {
+    color: black;
+    outline: 1px solid gray;
+    outline-offset: 0;
+  }
 }
 
 #technology-filter-input {

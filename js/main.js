@@ -337,12 +337,12 @@ function updateTechnologySelection() {
     selectedTechnologiesContainer,
   );
 
-  technologyDropdownButton.textContent =
+  technologyDropdownButton.querySelector(".technology-dropdown-text").textContent =
     selectedTechnologies.length === 0
-      ? "Välj tekniker ▾"
+      ? "Välj tekniker"
       : selectedTechnologies.length === 1
-        ? "1 vald teknik ▾"
-        : `${selectedTechnologies.length} valda tekniker ▾`;
+        ? "1 vald teknik"
+        : `${selectedTechnologies.length} valda tekniker`;
 
   technologyDropdownButton
     .closest(".filter")
