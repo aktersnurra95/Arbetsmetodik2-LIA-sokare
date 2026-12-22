@@ -64,11 +64,6 @@
   #add-internship-form {
     grid-template-columns: 1fr;
   }
-
-  .add-internship {
-    padding: 20px;
-    margin: 20px auto;
-  }
 }
 
 /* Add internship toggle */
