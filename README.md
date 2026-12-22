@@ -16,7 +16,8 @@ The application currently includes:
 
 - View available internship listings
 - Search for internships by location
-- Filter listings by city, technologies and remote options
+- Filter listings by city and remote options
+- Filter listings by multiple technologies simultaneously
 - Filter listings by distance from a selected location
 - Show or hide inactive listings
 - Save internship listings as favorites
@@ -97,12 +98,37 @@ Our branch structure includes:
 - `dev` - Shared development branch
 - `feature-branches` - Separate branches for new features
 
-The project is developed using Scrum, with sprint planning,
-team collaboration and sprint reviews.
+Each feature is developed in a separate branch.
+Once a feature is completed, a pull request is created
+and reviewed by another team member before being
+merged into the dev branch.
 
 ## Known Limitations
 
-This section will be updated as development continues.
+- Custom internship listings are stored locally in the
+  browser and are not shared between devices or users.
+- Clearing the browser's localStorage will remove
+  all custom internship listings.
 
-Any unfinished features, known issues or limitations
-will be documented here before the final submission.
+## Working Method
+
+The project is developed using Scrum, with the work divided
+into smaller sprints.
+
+We use Trello to organize our product backlog, user stories
+and tasks, as well as track our progress throughout each sprint.
+
+Our workflow includes:
+
+- Sprint planning
+- Daily stand-ups
+- Sprint reviews
+- Sprint retrospectives
+
+## Contributors
+
+- Noel
+- Gutav
+- Micaela
+- Marcus
+- Lina
