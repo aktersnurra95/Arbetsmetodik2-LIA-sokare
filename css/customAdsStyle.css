@@ -6,6 +6,7 @@
   padding: 10px;
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
+  border-left: 4px solid #16a6a0;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
@@ -76,11 +77,12 @@
   cursor: pointer;
   font-size: 18px;
   font-weight: bold;
-  color: #1f2937;
-  padding: 10px;
-  border-radius: 8px;
+  color: #17324d;
+  background-color: #e0f7f5;
+  padding: 16px 20px;
+  border-radius: 10px;
   list-style: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .add-internship summary::-webkit-details-marker {
@@ -88,12 +90,13 @@
 }
 
 .add-internship summary:hover {
-  background-color: #f1f5f9;
+  background-color: #c7eeeb;
+  transform: translateY(-2px);
 }
 
 .add-internship summary::before {
   content: "+";
-  color: #2563eb;
+  color: #16a6a0;
   font-size: 24px;
   margin-right: 10px;
 }
