@@ -1,6 +1,6 @@
-import { getCityCoordinates } from "./cityFilter.js";
+import { getLocationByCitySearch } from "./citySearch.js";
 
-export function createInternship(formData, ads) {
+export async function createInternship(formData) {
   const title = formData.get("title").trim();
   const company = formData.get("company").trim();
   const city = formData.get("city").trim();
@@ -10,26 +10,31 @@ export function createInternship(formData, ads) {
 
   const start = new Date(`${startDate}T00:00:00`);
   const end = new Date(`${endDate}T00:00:00`);
+  const deadline = new Date(`${applicationDeadline}T00:00:00`);
 
   if (end <= start) {
     throw new Error("Slutdatum måste vara efter startdatum.");
   }
 
+  if (deadline > start) {
+    throw new Error("Sista ansökningsdag kan inte vara efter startdatum.");
+  }
+
   const diffDays = (end - start) / (1000 * 60 * 60 * 24);
   const weeks = Math.max(1, Math.round(diffDays / 7));
 
-  const location = getCityCoordinates(ads, city);
+  const location = await getLocationByCitySearch(city);
 
   if (!location) {
-    throw new Error("Orten finns inte i annonsdatan.");
+    throw new Error("Orten hittades inte.");
   }
 
   const newInternship = {
     id: Date.now(),
     title: title,
     company: company,
-    city: city,
-    location: location,
+    city: city.toLowerCase() == location.city.toLowerCase() ? location.city : `${location.city} (${city})`,
+    location: { lat: location.lat, lng: location.lng },
     remote: false,
     technologies: [],
     description: "",

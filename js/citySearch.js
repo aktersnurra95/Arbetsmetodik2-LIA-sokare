@@ -1,7 +1,7 @@
 export async function getLocationByCitySearch(searchQuery) {
   let result;
   try {
-    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${searchQuery}&count=1&language=en&format=json&countryCode=SE`);
+    const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(searchQuery)}&count=1&language=en&format=json&countryCode=SE`);
     if (!response.ok) {
       throw new Error(`Sökningen misslyckades. Status: ${response.status}`);
     }

@@ -19,15 +19,7 @@ document
     const formData = new FormData(event.currentTarget);
 
     try {
-      const response = await fetch("./data/internships.json");
-
-      if (!response.ok) {
-        throw new Error("Kunde inte läsa annonsdatan.");
-      }
-
-      const ads = await response.json();
-
-      const newInternship = createInternship(formData, ads);
+      const newInternship = await createInternship(formData);
 
       saveCustomInternship(newInternship);
 
@@ -38,7 +30,8 @@ document
       );
 
       console.log("Sparad annons:", newInternship);
-    } catch (error) {
+    }
+    catch (error) {
       alert(error.message);
     }
   });
