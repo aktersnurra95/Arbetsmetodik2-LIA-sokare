@@ -7,7 +7,7 @@
 }
 
 body {
-  background-color: #f5f7fa;
+  background-color: #effafa;
   margin: 0;
   padding: 30px;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
@@ -98,4 +98,42 @@ body {
 .delete-modal-buttons button:focus-visible {
   outline: 3px solid #2563eb;
   outline-offset: 3px;
+}
+/* Header */
+
+.site-header {
+  background: linear-gradient(135deg, #17324d, #16a6a0);
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 8px 25px rgba(23, 50, 77, 0.15);
+  margin-bottom: 40px;
+}
+
+.site-header .title {
+  color: white;
+  font-size: 3rem;
+  margin: 0 0 12px;
+}
+
+.header-subtitle {
+  color: #e0f7f5;
+  font-size: 1.2rem;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 40px 15px;
+  }
+
+  .site-header .title {
+    font-size: 2.2rem;
+  }
+
+  .header-subtitle {
+    font-size: 1rem;
+  }
 }
