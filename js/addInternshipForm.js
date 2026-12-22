@@ -29,6 +29,22 @@ export function createInternshipForm() {
                     required
                 >
 
+                <label for="internship-start-date">Startdatum:</label>
+                <input
+                    type="date"
+                    id="internship-start-date"
+                    name="startDate"
+                    required
+                >
+
+                <label for="internship-end-date">Slutdatum:</label>
+                <input
+                    type="date"
+                    id="internship-end-date"
+                    name="endDate"
+                    required
+                >
+
                 <label for="internship-deadline">Sista ansökningsdag:</label>
                 <input
                     type="date"
