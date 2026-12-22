@@ -10,105 +10,109 @@
 </head>
 
 <body>
-<header class="site-header">
-  <h1 class="title">LIA-sökaren</h1>
-  <p class="header-subtitle">Hitta din nästa LIA-plats!</p>
-</header>
-  <div class="filters-container">
-    <div class="search">
-      <div class="filter">
-        <label for="search-input" title="">Sök efter ort:</label>
-        <input type="text" id="search-input" />
-        <button type="button" id="search-reset-btn" title="Återställ">
-          ✕
-        </button>
-      </div>
-
-      <div class="filter">
-        <label for="max-distance-input">Maxavstånd från sökning (km):</label>
-        <input type="number" id="max-distance-input" min="0" step="10" placeholder="0" title="Sök efter ort först" disabled value="0" />
-        <button type="button" id="max-distance-reset-btn" title="Återställ maxavstånd">
-          ✕
-        </button>
-      </div>
-    </div>
-    <div class="filters">
-      <div class="filter">
-        <label for="location-dropdown-btn">Ort:</label>
-        <div class="city-dropdown">
-          <button type="button" id="location-dropdown-btn" aria-expanded="false" aria-controls="location-filter-input">
-            <span class="location-dropdown-text">Alla</span>
-            <span class="dropdown-arrow" aria-hidden="true"></span>
+  <header class="site-header">
+    <h1 class="site-header-brand">
+      <img src="./images/logo.png" alt="" class="header-logo" />
+      <img src="./images/title_logo.png" alt="LIA-sökaren — Hitta din nästa LIA-plats!" class="header-title-logo" />
+    </h1>
+  </header>
+  <main>
+    <div class="filters-container">
+      <div class="search">
+        <div class="filter">
+          <label for="search-input" title="">Sök efter ort:</label>
+          <input type="text" id="search-input" />
+          <button type="button" id="search-reset-btn" title="Återställ">
+            ✕
           </button>
-
-          <div id="location-filter-input" hidden></div>
         </div>
-        <button type="button" id="location-filter-reset-btn" title="Återställ ort">
-          ✕
-        </button>
-      </div>
 
-      <div class="filter">
-        <label for="remote-filter-input">Plats/Distans:</label>
-        <select id="remote-filter-input">
-          <option value="">Båda</option>
-          <option value="false">På plats</option>
-          <option value="true">Distans</option>
-        </select>
-        <button type="button" id="remote-filter-reset-btn" title="Återställ typ">
-          ✕
-        </button>
-      </div>
-
-      <div class="filter">
-        <label for="technology-dropdown-btn">Teknik:</label>
-        <div class="technology-dropdown">
-          <button type="button" id="technology-dropdown-btn" aria-expanded="false" aria-controls="technology-filter-input">
-            <span class="technology-dropdown-text">Välj tekniker</span>
-            <span class="dropdown-arrow" aria-hidden="true"></span>
+        <div class="filter">
+          <label for="max-distance-input">Maxavstånd från sökning (km):</label>
+          <input type="number" id="max-distance-input" min="0" step="10" placeholder="0" title="Sök efter ort först" disabled value="0" />
+          <button type="button" id="max-distance-reset-btn" title="Återställ maxavstånd">
+            ✕
           </button>
-
-          <div id="technology-filter-input" hidden></div>
         </div>
-        <button type="button" id="technology-filter-reset-btn" title="Återställ teknik">
-          ✕
-        </button>
       </div>
-
-      <div class="filter">
-        <label for="show-inactive-input" title="Visa annonser med passerad sista ansökningsdag">Visa inaktiva annonser:</label>
-        <input type="checkbox" id="show-inactive-input" />
-        <button type="button" id="show-inactive-reset-btn" title="Återställ val">
-          ✕
-        </button>
-      </div>
-
-      <div id="selected-cities"></div>
-      <div id="selected-technologies"></div>
-
-      <div>
-        <div class="filter-buttons-container">
-          <div class="filter-buttons">
-            <button type="button" id="reset-filter-btn" title="Rensa alla filter">
-              ✕ Nollställ filter
+      <div class="filters">
+        <div class="filter">
+          <label for="location-dropdown-btn">Ort:</label>
+          <div class="city-dropdown">
+            <button type="button" id="location-dropdown-btn" aria-expanded="false" aria-controls="location-filter-input">
+              <span class="location-dropdown-text">Alla</span>
+              <span class="dropdown-arrow" aria-hidden="true"></span>
             </button>
+
+            <div id="location-filter-input" hidden></div>
           </div>
-          <div class="filter-count"></div>
-          <div class="filter-buttons">
-            <button type="button" id="show-favorites-btn" title="Visa/dölj favoriter">❤ Favoriter</button>
+          <button type="button" id="location-filter-reset-btn" title="Återställ ort">
+            ✕
+          </button>
+        </div>
+
+        <div class="filter">
+          <label for="remote-filter-input">Plats/Distans:</label>
+          <select id="remote-filter-input">
+            <option value="">Båda</option>
+            <option value="false">På plats</option>
+            <option value="true">Distans</option>
+          </select>
+          <button type="button" id="remote-filter-reset-btn" title="Återställ typ">
+            ✕
+          </button>
+        </div>
+
+        <div class="filter">
+          <label for="technology-dropdown-btn">Teknik:</label>
+          <div class="technology-dropdown">
+            <button type="button" id="technology-dropdown-btn" aria-expanded="false" aria-controls="technology-filter-input">
+              <span class="technology-dropdown-text">Välj tekniker</span>
+              <span class="dropdown-arrow" aria-hidden="true"></span>
+            </button>
+
+            <div id="technology-filter-input" hidden></div>
+          </div>
+          <button type="button" id="technology-filter-reset-btn" title="Återställ teknik">
+            ✕
+          </button>
+        </div>
+
+        <div class="filter">
+          <label for="show-inactive-input" title="Visa annonser med passerad sista ansökningsdag">Visa inaktiva annonser:</label>
+          <input type="checkbox" id="show-inactive-input" />
+          <button type="button" id="show-inactive-reset-btn" title="Återställ val">
+            ✕
+          </button>
+        </div>
+
+        <div id="selected-cities"></div>
+        <div id="selected-technologies"></div>
+
+        <div>
+          <div class="filter-buttons-container">
+            <div class="filter-buttons">
+              <button type="button" id="reset-filter-btn" title="Rensa alla filter">
+                ✕ Nollställ filter
+              </button>
+            </div>
+            <div class="filter-count"></div>
+            <div class="filter-buttons">
+              <button type="button" id="show-favorites-btn" title="Visa/dölj favoriter">❤ Favoriter</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="ads-container"></div>
-<footer class="site-footer">
-  <p class="footer-title">LIA-sökaren</p>
-  <p>Hitta din nästa LIA-plats!</p>
-  <p class="footer-small">
-    Ett grupprojekt i kursen Arbetsmetodik 2
-  </p>
-</footer>
+    <div class="ads-container"></div>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-title">LIA-sökaren</p>
+    <p>Hitta din nästa LIA-plats!</p>
+    <p class="footer-small">
+      Ett grupprojekt i kursen Arbetsmetodik 2
+    </p>
+  </footer>
 
   <script type="module" src="./js/main.js"></script>
 
