@@ -100,9 +100,8 @@ Our branch structure includes:
 - `feature-branches` - Separate branches for new features
 
 Each feature is developed in a separate branch.
-Once a feature is completed, a pull request is created
-and reviewed by another team member before being
-merged into the dev branch.
+Once a feature is completed, it is then merged into 
+dev branch.
 
 > [!NOTE]
 > ## Known Limitations
@@ -136,7 +135,7 @@ Our workflow includes:
 ## Contributors
 
 - Noel
-- Gutav
+- Gustav
 - Micaela
 - Marcus
 - Lina
